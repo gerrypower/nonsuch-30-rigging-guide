@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sailing a Nonsuch 30 Ultra — a beginner's rig manual</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --film:#E4E9EC;
+  --sheet:#F8FAFB;
+  --ink:#0E1D26;
+  --ink2:#42545F;
+  --ink3:#6B7C86;
+  --rule:#C0CBD2;
+  --rule2:#DCE3E7;
+  --blue:#12559C;
+  --blue-dk:#0C3D74;
+  --blue-soft:#DCE7F3;
+  --mag:#AE1C6C;
+  --mag-soft:#F7DFEC;
+  --bronze:#7E6132;
+  --bronze-soft:#EFE7D8;
+  --teal:#0F6B66;
+  --rust:#A8442A;
+  --amber:#A8770C;
+  --amber-soft:#F7EDD2;
+  --sail:#FFFFFF;
+  --shadow:0 1px 0 rgba(14,29,38,.05), 0 12px 30px -18px rgba(14,29,38,.35);
+  --disp:'Archivo', system-ui, sans-serif;
+  --body:'Source Serif 4', Georgia, serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--film);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(to right, rgba(18,85,156,.06) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(to bottom, rgba(18,85,156,.06) 0 1px, transparent 1px 40px);
+}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.narrow{max-width:70ch}
+
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;font-stretch:118%;line-height:1.02;letter-spacing:-.02em;margin:0}
+p{margin:0 0 1em}
+a{color:var(--blue-dk)}
+
+.eyebrow{
+  font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--blue);margin:0 0 14px;display:block;
+}
+.lede{font-size:1.16rem;color:var(--ink2);max-width:66ch}
+
+/* ---------- nav ---------- */
+.topbar{
+  position:sticky;top:50px;z-index:60;background:rgba(228,233,236,.9);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
+}
+.topbar .wrap{display:flex;align-items:center;gap:22px;height:52px;overflow-x:auto;scrollbar-width:none}
+.topbar .wrap::-webkit-scrollbar{display:none}
+.brandmark{font-family:var(--disp);font-weight:900;font-stretch:125%;font-size:.82rem;letter-spacing:.02em;white-space:nowrap}
+.topbar nav{display:flex;gap:18px}
+.topbar a{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink2);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent;
+}
+.topbar a:hover,.topbar a:focus-visible{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 24px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hero h1{
+  font-size:clamp(2.7rem,7.6vw,5.6rem);font-weight:900;font-stretch:125%;
+  letter-spacing:-.035em;margin:0 0 20px;
+}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .lede{font-size:clamp(1.05rem,2vw,1.28rem)}
+.heroart{margin:-10px 0 0;position:relative}
+.heroart svg{width:100%;height:auto;display:block;overflow:visible}
+.spec{
+  display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  margin:26px 0 0;
+}
+.spec div{
+  flex:1 1 150px;padding:14px 18px 14px 0;border-right:1px solid var(--rule2);
+}
+.spec div:last-child{border-right:0}
+.spec dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin:0 0 4px}
+.spec dd{margin:0;font-family:var(--disp);font-weight:700;font-stretch:112%;font-size:1.02rem;letter-spacing:-.01em}
+
+/* ---------- sections ---------- */
+.section{padding:76px 0;border-top:1px solid var(--rule);position:relative;z-index:1;scroll-margin-top:106px}
+.section h2{font-size:clamp(1.9rem,4.2vw,3rem);margin:0 0 16px;letter-spacing:-.03em}
+.section h3{font-size:1.16rem;font-stretch:110%;letter-spacing:-.01em;margin:0 0 8px}
+
+/* ---------- panels ---------- */
+.panel{
+  background:var(--sheet);border:1px solid var(--rule);box-shadow:var(--shadow);
+  padding:22px;position:relative;border-radius:3px;
+}
+.panel--marks::before,.panel--marks::after{
+  content:"";position:absolute;width:11px;height:11px;border:1px solid var(--blue);opacity:.5;
+}
+.panel--marks::before{top:7px;left:7px;border-right:0;border-bottom:0}
+.panel--marks::after{bottom:7px;right:7px;border-left:0;border-top:0}
+.panel-label{
+  font-family:var(--mono);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink3);margin:0 0 12px;display:block;
+}
+
+/* ---------- caution / tip ---------- */
+.caution,.tip{position:relative;padding:16px 20px 14px 24px;margin:22px 0;border-radius:2px}
+.caution{background:var(--mag-soft);border:1px solid rgba(174,28,108,.35)}
+.tip{background:var(--bronze-soft);border:1px solid rgba(126,97,50,.3)}
+.caution::before,.tip::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:4px}
+.caution::before{background:var(--mag)}
+.tip::before{background:var(--bronze)}
+.caution h4,.tip h4{
+  font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  margin:0 0 6px;
+}
+.caution h4{color:var(--mag)}
+.tip h4{color:var(--bronze)}
+.caution p:last-child,.tip p:last-child{margin-bottom:0}
+.caution p,.tip p{font-size:.98rem}
+
+/* ---------- anatomy ---------- */
+.anatomy{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.anatomy svg{width:100%;height:auto;display:block;overflow:visible}
+.hotspot{cursor:pointer}
+.hotspot circle{fill:var(--blue);stroke:#fff;stroke-width:1.5;transition:r .18s ease, fill .18s ease}
+.hotspot text{font-family:var(--mono);font-size:9px;font-weight:600;fill:#fff;pointer-events:none}
+.hotspot:hover circle,.hotspot.on circle{fill:var(--mag)}
+.hotspot:focus{outline:none}
+.hotspot:focus-visible circle{stroke:var(--mag);stroke-width:3}
+.partlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:2px}
+.partlist .partgroup{
+  font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--blue);padding:20px 0 7px;border-bottom:1px solid var(--rule);
+}
+.partlist .partgroup:first-child{padding-top:2px}
+.partlist button{
+  width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule2);
+  padding:9px 4px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink2);cursor:pointer;display:flex;gap:10px;align-items:baseline;
+}
+.partlist button:hover{color:var(--blue)}
+.partlist button.on{color:var(--mag);font-weight:600}
+.partlist .num{font-size:.62rem;color:var(--ink3);width:16px;flex:none}
+#partTitle{font-size:1.3rem;margin:0 0 8px}
+#partBody{font-size:1rem;color:var(--ink2);margin:0}
+.partcard{min-height:190px}
+
+@media(max-width:860px){
+  .anatomy{grid-template-columns:1fr}
+}
+
+/* ---------- four lines ---------- */
+.linegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:32px 0 26px}
+.linecard{padding-top:26px}
+.linecard .swatch{position:absolute;top:0;left:0;right:0;height:4px;background:var(--c)}
+.linecard h3{font-size:1.5rem;margin:0 0 10px;color:var(--c)}
+.linecard p{font-size:.97rem}
+.linecard .role{color:var(--ink);border-bottom:1px solid var(--rule2);padding-bottom:10px}
+.linecard .wrong{font-size:.9rem;color:var(--ink2);margin-bottom:0}
+.linecard .wrong span{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mag);display:inline-block;margin-right:4px}
+.rules{margin:0 0 4px}
+.rules ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px}
+.rules li{border-left:2px solid var(--blue);padding-left:12px;font-size:.98rem}
+.rules b{font-family:var(--disp);font-weight:700;font-stretch:110%}
+.rulefoot{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--rule2);font-size:1.02rem}
+
+/* ---------- bench ---------- */
+.bench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px;margin-top:30px;align-items:start}
+.benchviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.benchviews svg{width:100%;height:auto;display:block}
+.benchctl{display:grid;gap:16px;position:sticky;top:118px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{
+  flex:1 1 auto;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 6px;border:1px solid var(--rule);background:#fff;color:var(--ink2);cursor:pointer;border-radius:2px;
+}
+.seg button:hover{border-color:var(--blue);color:var(--blue)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg--wind{margin-top:8px}
+.seg--wind button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.sl{margin:0 0 16px}
+.sl:last-of-type{margin-bottom:12px}
+.slhead{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.slhead b{color:var(--c);font-weight:600}
+.slhead i{font-style:normal;color:var(--ink3);font-size:.64rem}
+.sltrack{position:relative;padding-top:6px}
+.sltrack .ghost{position:absolute;top:8px;width:2px;height:20px;background:var(--ink);opacity:.45;transform:translateX(-1px);pointer-events:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--rule);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--rule);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--rule);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--rule)}
+input[type=range]:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+.ghostbtn{
+  width:100%;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:9px;border:1px dashed var(--blue);background:none;color:var(--blue);cursor:pointer;border-radius:2px;
+}
+.ghostbtn:hover{background:var(--blue-soft)}
+.ghostbtn--sm{width:auto;padding:7px 14px;border-style:solid}
+.readrow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule2);font-size:.92rem}
+.readrow span{color:var(--ink2)}
+.readrow b{font-family:var(--mono);font-size:.8rem;text-align:right}
+.bars{margin:16px 0 4px}
+.barlabel{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:10px 0 4px}
+.bar{height:9px;background:var(--rule2);border-radius:1px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s ease}
+.bar--heel i{background:var(--mag)}
+#coach{margin-top:14px;display:grid;gap:8px}
+.msg{font-size:.88rem;line-height:1.45;padding:9px 11px;border-radius:2px;border-left:3px solid}
+.msg--ok{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-dk)}
+.msg--warn{background:var(--mag-soft);border-color:var(--mag);color:#7d1450}
+.msg--note{background:#EEF1F3;border-color:var(--ink3);color:var(--ink2)}
+.figcap{font-size:.86rem;color:var(--ink3);max-width:80ch;margin-top:18px}
+.svgnote{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;fill:var(--ink3)}
+.svgnote--w{fill:var(--mag);font-weight:600}
+
+/* ---------- rose ---------- */
+.rosewrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr);gap:20px;margin-top:30px;align-items:start}
+.rosewrap svg{width:100%;height:auto;display:block}
+.rosecard h3{font-size:1.5rem;margin-bottom:14px}
+.heelnum{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);padding:12px 0;margin-bottom:14px}
+.heelnum b{font-family:var(--disp);font-weight:900;font-stretch:125%;font-size:2.6rem;letter-spacing:-.04em;color:var(--mag);line-height:1}
+.heelnum span{font-size:.84rem;color:var(--ink2);line-height:1.35}
+.rosecard p{font-size:.97rem;margin:0}
+.sector{cursor:pointer;fill:var(--sc,var(--blue));fill-opacity:.1;stroke:var(--rule);stroke-width:1;
+  transition:fill-opacity .2s, stroke-width .2s}
+.sector:hover{fill-opacity:.24}
+.sector.on{fill-opacity:.34;stroke:var(--sc,var(--blue));stroke-width:2.6}
+.roselab{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;fill:var(--ink2);pointer-events:none}
+.roselab.on{fill:var(--sc,var(--mag));font-weight:600}
+.viewstatus{display:flex;align-items:center;gap:8px;margin:0 0 10px;
+  font-family:var(--mono);font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.viewstatus i{width:20px;height:0;border-top:3px solid var(--c,var(--rule));display:inline-block;flex:none}
+.viewstatus b{color:var(--ink2);font-weight:600}
+.acc{margin:0;padding:0;border-top:1px solid var(--rule2)}
+.accitem{border-bottom:1px solid var(--rule2)}
+.accitem summary{list-style:none;cursor:pointer;padding:13px 4px;display:flex;align-items:center;gap:11px;
+  font-family:var(--mono);font-size:.71rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.accitem summary::-webkit-details-marker{display:none}
+.accitem summary::marker{content:''}
+.accitem summary:hover{color:var(--ink)}
+.accitem summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:2px}
+.accitem .tri{width:7px;height:7px;border-right:1.6px solid var(--ink3);border-bottom:1.6px solid var(--ink3);
+  transform:rotate(-45deg);transition:transform .18s ease;flex:none}
+.accitem[open] .tri{transform:rotate(45deg);border-color:var(--c)}
+.accitem .chip{width:24px;height:0;border-top:3px solid var(--c);flex:none}
+.accitem[open] summary{color:var(--ink);font-weight:600}
+.accitem[open] .chip{border-top-width:5px}
+.accitem .pct{margin-left:auto;font-size:.58rem;color:#fff;background:var(--c);padding:2px 7px;
+  border-radius:2px;letter-spacing:.08em;flex:none}
+.accitem .body{padding:0 4px 20px 30px;animation:acc .22s ease}
+@keyframes acc{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.accitem .heelnum{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--rule2);
+  border-bottom:1px solid var(--rule2);padding:11px 0;margin:0 0 12px}
+.accitem .heelnum b{font-family:var(--disp);font-weight:900;font-stretch:125%;font-size:2.2rem;
+  letter-spacing:-.04em;color:var(--c);line-height:1}
+.accitem .heelnum span{font-size:.82rem;color:var(--ink2);line-height:1.35}
+.accitem .body p{font-size:.96rem;margin:0}
+@media(min-width:901px){.rosewrap .panel--marks{position:sticky;top:118px}}
+.rosekey{display:flex;flex-wrap:wrap;gap:14px 22px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule2)}
+.rosekey span{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.rosekey i{width:14px;height:14px;border-radius:2px;background:var(--c);opacity:.34;border:1px solid var(--c);flex:none}
+
+/* ---------- sequences ---------- */
+.seq{margin-top:30px}
+.seqhead{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.seqhead .seg{flex:1 1 320px}
+.seqbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.05fr);gap:20px;align-items:start}
+.seqbody svg{width:100%;height:auto;display:block}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{
+  counter-increment:s;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--rule2);font-size:.97rem;
+}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--rule);background:#fff;color:var(--ink3);
+  font-family:var(--mono);font-size:.72rem;display:flex;align-items:center;justify-content:center;
+}
+.steps li.on::before{background:var(--mag);border-color:var(--mag);color:#fff}
+.steps li.on{color:var(--ink)}
+.steps--interactive li{cursor:pointer}
+.steps li b{font-family:var(--disp);font-weight:700;font-stretch:110%}
+.cl{font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;background:var(--c,var(--ink3));padding:2px 7px;border-radius:2px;font-style:normal;
+  white-space:nowrap;margin-left:6px;vertical-align:1px}
+.cl--p{--c:var(--blue)} .cl--s{--c:var(--mag)}
+.steps--static li::before{background:var(--ink);border-color:var(--ink);color:#fff}
+.twoup{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:34px;margin-top:48px;align-items:start}
+.wtab{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.9rem}
+.wtab th{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);
+  text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--ink)}
+.wtab td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule2)}
+.wtab tr.hi td{color:var(--mag);font-weight:600;background:var(--mag-soft)}
+
+/* ---------- gybe ---------- */
+.gy{margin-top:30px}
+.gy .seg{max-width:460px;margin-bottom:16px}
+.gybody{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.05fr);gap:20px;align-items:start}
+.gybody svg{width:100%;height:auto;display:block}
+
+/* ---------- cautions + glossary ---------- */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:30px}
+.cgrid .caution{margin:0}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 34px;margin-top:26px}
+.gloss div{padding:13px 0;border-bottom:1px solid var(--rule2);break-inside:avoid}
+.gloss dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.gloss dd{margin:0;font-size:.95rem;color:var(--ink2)}
+.foot{padding:56px 0 80px;border-top:1px solid var(--rule);background:rgba(255,255,255,.4);position:relative;z-index:1}
+.foot p{max-width:78ch;font-size:.95rem;color:var(--ink2)}
+.foot .fine{font-size:.85rem;color:var(--ink3)}
+
+@media(max-width:900px){
+  .bench,.seqbody,.gybody,.rosewrap{grid-template-columns:1fr}
+  .benchctl{position:static}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <div class="wrap">
+    <a class="mark" href="index.html">NONSUCH 30 ULTRA</a>
+    <nav aria-label="Guides"><a href="index.html" aria-current="page">Rig guide</a><a href="control-lines.html">Control lines</a><a href="mast-maintenance.html">Mast maintenance</a></nav>
+    <span class="sheet">Sheet 1 · sailing and trim</span>
+  </div>
+</header>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brandmark">NONSUCH 30 ULTRA</span>
+    <nav>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#lines">Shape</a>
+      <a href="#shorten">Shorten</a>
+      <a href="#bench">Trim bench</a>
+      <a href="#points">Points of sail</a>
+      <a href="#sequences">Sequences</a>
+      <a href="#gybe">Gybing</a>
+      <a href="#cautions">Cautions</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <span class="eyebrow">Hinterhoeller Yachts · Cat rig · Unstayed mast · Wishbone boom</span>
+    <h1>One sail.<br>One sheet.<br><em>One halyard.</em></h1>
+    <p class="lede">A Nonsuch has no jib, no winches full of headsail sheets, and nobody up on the foredeck. What it has instead is four lines that shape a single very large sail — and four more that shorten it when the wind pipes up. Shape is speed and pointing; shortening is staying in control. Learn these and you can sail this boat single-handed, in almost any weather, without ever leaving the cockpit.</p>
+  </div>
+  <div class="wrap heroart">
+    <svg id="rigArt" viewBox="0 0 900 520" role="img" aria-label="Profile drawing of a Nonsuch 30 catboat showing the unstayed mast, wishbone boom and single sail">
+      <g id="rigDraw" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- water -->
+        <path class="dw" d="M0 430 H900" stroke="var(--blue)" stroke-width="1" opacity=".5"/>
+        <path class="dw" d="M40 440 q14 -6 28 0 t28 0 M760 440 q14 -6 28 0 t28 0" stroke="var(--blue)" stroke-width="1" opacity=".35"/>
+        <!-- hull -->
+        <path class="dw" d="M150 370 C 300 380, 520 376, 700 358 C 730 354, 746 350, 753 343"/>
+        <path class="dw" d="M753 343 C 760 368, 753 400, 737 417"/>
+        <path class="dw" d="M737 417 C 640 433, 400 438, 250 432 C 205 430, 174 424, 162 410"/>
+        <path class="dw" d="M150 370 L 162 410"/>
+        <!-- boot top -->
+        <path class="dw" d="M156 391 C 320 400, 560 396, 741 372" stroke-width="1" opacity=".55"/>
+        <!-- keel -->
+        <path class="dw" d="M334 435 C 332 470, 342 487, 364 490 L 470 490 C 492 487, 498 466, 495 431"/>
+        <!-- skeg + rudder -->
+        <path class="dw" d="M214 431 L 205 470 L 226 474 L 240 434"/>
+        <!-- prop -->
+        <path class="dw" d="M252 434 L 258 449 M 250 456 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0" stroke-width="1.2"/>
+        <!-- cabin trunk -->
+        <path class="dw" d="M296 371 L 308 341 L 604 335 L 614 364"/>
+        <path class="dw" d="M340 352 h34 M392 351 h34 M444 350 h34 M496 349 h34" stroke-width="3" opacity=".75"/>
+        <!-- cockpit coaming -->
+        <path class="dw" d="M172 366 L 184 347 L 296 348"/>
+        <!-- companionway -->
+        <path class="dw" d="M300 348 l 10 -8" stroke-width="1.2"/>
+        <!-- mast -->
+        <path class="dw" id="artMast" d="M712 352 Q 700 200 688 62" stroke-width="2.6"/>
+        <!-- sail -->
+        <path class="dw sailfill" d="M688 62 Q 468 128 330 236 Q 522 300 708 332 Q 700 200 688 62 Z" fill="var(--sail)" fill-opacity=".85" stroke="var(--blue-dk)" stroke-width="1.4"/>
+        <!-- battens -->
+        <path class="dw" d="M404 187 L 630 128 M 372 213 L 585 190 M 350 226 L 545 232" stroke-width="1" opacity=".5" stroke="var(--blue-dk)"/>
+        <!-- speed stripes -->
+        <path class="dw" d="M666 108 Q 520 160 392 214 M 700 232 Q 560 250 380 232" stroke-width="1.4" stroke-dasharray="7 6" stroke="var(--mag)" opacity=".8"/>
+        <!-- wishbone -->
+        <path class="dw" id="artWish" d="M700 288 Q 512 246 330 236" stroke-width="2.4"/>
+        <!-- topping lift -->
+        <path class="dw" d="M688 62 L 330 236" stroke-width="1" stroke-dasharray="4 5" opacity=".8"/>
+        <!-- cradle lines -->
+        <path class="dw" d="M626 265 Q 606 280 586 272 M 533 251 Q 513 266 493 258 M 441 240 Q 421 255 401 247" stroke-width=".9" opacity=".55"/>
+        <!-- mainsheet -->
+        <path class="dw" d="M330 236 L 236 352 M 344 240 L 250 353" stroke-width="1"/>
+        <path class="dw" d="M226 352 h34" stroke-width="2.4"/>
+        <!-- choker -->
+        <path class="dw" d="M700 288 Q 690 320 706 350" stroke-width="1.2" stroke="var(--mag)"/>
+        <!-- halyard -->
+        <path class="dw" d="M690 68 L 722 348" stroke-width=".9" opacity=".6"/>
+      </g>
+      <g id="rigLabels" class="labels"></g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="spec">
+      <div><dt>Length overall</dt><dd>30 ft 4 in</dd></div>
+      <div><dt>Beam</dt><dd>11 ft 8 in</dd></div>
+      <div><dt>Sail area</dt><dd>One sail, ~540 sq ft</dd></div>
+      <div><dt>Best tacking angle</dt><dd>~45° apparent, at best</dd></div>
+      <div><dt>Un-reefed limit</dt><dd>About 20 knots</dd></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <span class="eyebrow">Start here</span>
+    <h2>What is actually different about this boat</h2>
+    <div class="two-col">
+      <div>
+        <p class="lede">Almost everything you have read about sailing assumes a mast held up by wires and a jib in front of it. A Nonsuch has neither. Five differences matter on day one.</p>
+        <p><strong>The mast holds itself up.</strong> There are no stays or shrouds. The mast is a tapered aluminium spar that bends as the wind builds — and that bending is a feature, not a failure. As it bends it flattens the sail and lets the back edge open, spilling wind exactly when you want it spilled.</p>
+        <p><strong>The boom is a wishbone.</strong> Two curved arms straddle the sail, one each side, meeting at a point aft. The sail sits between them. Because the arms are fixed to each other, the "boom" can't be vanged down the way a normal one is — a line called the choker does that job instead.</p>
+        <p><strong>There is no headsail.</strong> Nothing to furl, nothing to change, no sheets to trip over. It also means no jib to back against the main, which has one consequence worth knowing before you need it: <em>you cannot heave-to in a Nonsuch.</em></p>
+        <p><strong>You control shape, not sail choice.</strong> On a sloop you swap headsails. Here you reshape one sail with four lines, and reef it when reshaping isn't enough.</p>
+        <p><strong>Everything happens from the cockpit.</strong> Hoisting, reefing, dropping, docking. The sail flakes itself into cradle lines when you drop it. This is why people single-hand these boats into their eighties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="anatomy">
+  <div class="wrap">
+    <span class="eyebrow">Anatomy</span>
+    <h2>Learn the vocabulary</h2>
+    <p class="lede">Fourteen words cover every instruction you will be given on this boat, and they fall into five groups. Tap any marker on the drawing — or any name in the list — to find out what it is and why you would touch it.</p>
+    <div class="anatomy" style="margin-top:30px">
+      <div class="panel panel--marks">
+        <span class="panel-label">Sheet 1 — Sail plan, port side, full sail</span>
+        <div id="anatomyArt"></div>
+      </div>
+      <div>
+        <div class="panel partcard">
+          <span class="panel-label" id="partKicker">Selected part</span>
+          <h3 id="partTitle">The wishbone boom</h3>
+          <p id="partBody">Two curved arms, one on each side of the sail, joined at the aft end where the sail's back corner is attached. It does the job of a boom, but because the sail runs between the arms it can also be pushed forward and back to change the sail's depth.</p>
+        </div>
+        <ul class="partlist" id="partList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="lines">
+  <div class="wrap">
+    <span class="eyebrow">The controls · shape · speed and pointing</span>
+    <h2>The four lines you touch every sail</h2>
+    <p class="lede">These are the four you touch every time you sail. Each pulls on a different corner of the same piece of cloth. Learn them one at a time — the colours here are the colours used in every diagram below.</p>
+
+    <div class="linegrid">
+      <article class="panel linecard" style="--c:var(--blue)">
+        <span class="swatch"></span>
+        <span class="panel-label">Line 1 · pulls the sail up</span>
+        <h3>Halyard</h3>
+        <p class="role">Controls: <strong>luff tension</strong> — the tightness of the front edge, and where the deepest part of the sail sits.</p>
+        <p>It hoists the sail, and then it keeps tensioning the front edge. Tighten it and the sail's belly moves <em>forward</em>, toward the mast. Ease it and the belly slides aft.</p>
+        <p class="wrong"><span>Too loose:</span> horizontal wrinkles, or scallops between the sail slides. <span>Too tight:</span> a hard vertical roll of cloth just behind the mast — which is exactly right in a heavy breeze and far too much in light air.</p>
+      </article>
+
+      <article class="panel linecard" style="--c:var(--mag)">
+        <span class="swatch"></span>
+        <span class="panel-label">Line 2 · pushes the boom fore and aft</span>
+        <h3>Choker</h3>
+        <p class="role">Controls: <strong>depth</strong> — how full or flat the sail is. It is the outhaul and the vang in one line.</p>
+        <p>Haul it and the wishbone goes aft, stretching the sail flat and pulling down on the back edge. Ease it and the sail bellies out — in very light air it should belly right over the top of the wishbone arm.</p>
+        <p class="wrong"><span>Too loose in a breeze:</span> a bag of a sail, lots of heel, no drive. <span>Too tight in light air:</span> a board with no power in it.</p>
+      </article>
+
+      <article class="panel linecard" style="--c:var(--bronze)">
+        <span class="swatch"></span>
+        <span class="panel-label">Line 3 · lifts the aft end of the wishbone</span>
+        <h3>Topping lift</h3>
+        <p class="role">Controls: <strong>the leech</strong> — how open or closed the back edge of the sail is.</p>
+        <p>The wishbone is heavy. In light air its own weight drags the back edge of the sail down and shut, and a shut leech stops the boat dead. Take some weight off with the topping lift and the leech opens and breathes. In a breeze the wind does this for you.</p>
+        <p class="wrong"><span>The rule that catches everybody:</span> going to windward there should be no topping lift tension at all. None.</p>
+      </article>
+
+      <article class="panel linecard" style="--c:var(--ink)">
+        <span class="swatch"></span>
+        <span class="panel-label">Line 4 · the one you hold</span>
+        <h3>Mainsheet</h3>
+        <p class="role">Controls: <strong>angle</strong> — where the sail sits relative to the boat, and how much the top twists off.</p>
+        <p>Downwind it simply lets the boom out and pulls it in. Going to windward it pulls <em>down</em> as much as in, which controls twist. It has more effect on the boat's feel — weather helm, angle of heel — than any other line.</p>
+        <p class="wrong"><span>Quick test for too much sail:</span> dump a lot of sheet. If the boat speeds up, you're overpowered. Flatten the sail, or reef.</p>
+      </article>
+    </div>
+
+    <div class="rules panel panel--marks">
+      <span class="panel-label">Commit these four to memory</span>
+      <ul>
+        <li><b>More halyard</b> moves the sail's belly forward.</li>
+        <li><b>More topping lift</b> opens the leech.</li>
+        <li><b>More choker</b> flattens the sail and closes the leech.</li>
+        <li><b>More wind</b> bends the mast, which flattens the sail and opens the leech — the rig helps you.</li>
+      </ul>
+      <p class="rulefoot">And the one that decides which way to trim: <strong>belly aft to point higher. Belly forward for maximum drive.</strong></p>
+    </div>
+
+    <div class="caution">
+      <h4>Caution — the mistake that ruins sails</h4>
+      <p>Ease the choker completely whenever the boat is not sailing. Plenty of owners leave choker tension on at the dock to hold the mainsheet clear of the bimini frame and canvas. All that does is stretch the bottom of the sail, permanently — and once it is stretched, the sail will never take up a proper shape again. Slack choker in the slip. Every time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shorten">
+  <div class="wrap">
+    <span class="eyebrow">The controls &middot; shorten &middot; staying in control</span>
+    <h2>The four lines for when it blows</h2>
+    <p class="lede">These four don&rsquo;t shape the sail, they subtract it. You might touch them a handful of times a season, and always in the same order. They come in pairs &mdash; one pair per reef, one line at each end of the sail &mdash; and a pair is only ever used together.</p>
+
+    <div class="linegrid">
+      <article class="panel linecard" style="--c:var(--teal)">
+        <span class="swatch"></span>
+        <span class="panel-label">Pair 1 &middot; front of the sail &middot; port 2</span>
+        <h3>1st tack line</h3>
+        <p class="role">Controls: <strong>the new front corner</strong> &mdash; hauls the first reef ring down to the tack fitting at the mast.</p>
+        <p>Reefing promotes a pair of rings sewn partway up the sail. This line takes the front one and pulls it down to the fitting at the mast base, where the ordinary tack lives, and holds it there. A pure downward pull, and the first of the pair to go on.</p>
+        <p class="wrong"><span>Too loose:</span> the front of the reefed sail sags and the draft wanders aft. This is one of the few lines on the boat you take up as hard as you can and leave there.</p>
+      </article>
+
+      <article class="panel linecard" style="--c:var(--rust)">
+        <span class="swatch"></span>
+        <span class="panel-label">Pair 1 &middot; back of the sail &middot; stbd 1</span>
+        <h3>1st reef line</h3>
+        <p class="role">Controls: <strong>the new back corner</strong> &mdash; hauls the leech reef ring in toward the wishbone.</p>
+        <p>The mirror of the tack line, at the far end of the sail. It is anchored at the aft end of the wishbone, runs up through the reef ring and back down, so two parts pull on the ring. Second of the pair, and the one that finishes the reef.</p>
+        <p class="wrong"><span>Too tight:</span> you can collapse the wishbone arms inward. Stop about a foot short of the spar, and never take it up hard at the dock with no wind in the sail to hold things in shape.</p>
+      </article>
+
+      <article class="panel linecard" style="--c:var(--teal)">
+        <span class="swatch"></span>
+        <span class="panel-label">Pair 2 &middot; front of the sail &middot; port 3</span>
+        <h3>2nd tack line</h3>
+        <p class="role">Controls: <strong>the same job, one reef higher</strong> &mdash; a ring further up the front edge.</p>
+        <p>The second reef takes away a further 31% on top of the first reef&rsquo;s 36%, leaving roughly a third of full sail. That is genuinely heavy-weather canvas, and most owners go whole seasons without needing it.</p>
+        <p class="wrong"><span>Check it exists:</span> plenty of boats sail all summer with only the first reef rove. Find out in the spring, not while you are reading the forecast.</p>
+      </article>
+
+      <article class="panel linecard" style="--c:var(--rust)">
+        <span class="swatch"></span>
+        <span class="panel-label">Pair 2 &middot; back of the sail &middot; stbd 2</span>
+        <h3>2nd reef line</h3>
+        <p class="role">Controls: <strong>the same job, one reef higher</strong> &mdash; the upper ring on the back edge.</p>
+        <p>Deep-reefed and rolling in a seaway, the outer end of the wishbone can dip into the water. Slacken the choker while you haul this one in: that pushes the wishbone forward and shortens how far it reaches out behind the mast. Take the choker back up once the reef is set.</p>
+        <p class="wrong"><span>Same twelve inches:</span> the gap above the wishbone matters more here, not less, because the loads are higher by the time you are on the second reef.</p>
+      </article>
+    </div>
+
+    <div class="rules panel panel--marks">
+      <span class="panel-label">Four rules for the shortening four</span>
+      <ul>
+        <li><b>Always in pairs.</b> One tack line and one reef line per reef. Never one without the other.</li>
+        <li><b>Front first.</b> Tack line down and cleated before the reef line comes in.</li>
+        <li><b>The choker brackets both.</b> It comes off before either and goes back on after both.</li>
+        <li><b>Reef early.</b> Wind pressure rises with the <em>square</em> of wind speed. Double the wind is four times the load.</li>
+      </ul>
+      <p class="rulefoot">And the one that decides <em>when</em>: <strong>if you are wondering whether to reef, you already know.</strong> About 20 knots is the limit of un-reefed sailing on this boat.</p>
+    </div>
+
+    <div class="tip">
+      <h4>Why this is the easy half, not the hard half</h4>
+      <p>On almost any other boat this size, shortening sail means going forward, standing on a moving deck, and wrestling with cloth. Here all four lines end in the cockpit alongside the other four, the sail folds itself into the cradle lines as it comes down, and nobody leaves the seat. That is the whole argument for the rig, and it is the reason a single-handed sailor can take this boat out in weather that would keep a comparable sloop at the dock.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bench">
+  <div class="wrap">
+    <span class="eyebrow">Trim bench</span>
+    <h2>Pull the lines and watch the sail change</h2>
+    <p class="lede">Choose a point of sail and a wind strength. The dotted marks on the sliders show where the four lines want to be. Move them and see what happens to the shape, to the drive, and to how far over the boat lies.</p>
+
+    <div class="bench">
+      <div class="benchviews">
+        <div class="panel panel--marks">
+          <span class="panel-label">Seen from the side — bow to the right</span>
+          <svg id="tbSide" viewBox="0 0 520 400" role="img" aria-label="Side view of the sail changing shape with trim">
+            <g fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M0 330 H520" stroke="var(--blue)" stroke-width="1" opacity=".35"/>
+              <path d="M60 300 C 200 306, 340 302, 448 292"/>
+              <path d="M448 292 C 454 308, 448 322, 436 330 C 340 341, 150 341, 68 322"/>
+              <path d="M60 300 L 68 322"/>
+              <path d="M200 336 C 198 356, 206 366, 220 368 L 292 368 C 306 366, 310 352, 307 334" stroke-width="1.2" opacity=".8"/>
+              <path d="M150 300 L 158 282 L 352 277 L 360 295" stroke-width="1.2"/>
+              <path id="tbMast" d="M430 292 Q 424 170 418 46" stroke-width="2.6"/>
+              <path id="tbSail" d="" fill="var(--sail)" fill-opacity=".9" stroke="var(--blue-dk)" stroke-width="1.4"/>
+              <path id="tbStripe" d="" stroke="var(--mag)" stroke-width="1.3" stroke-dasharray="6 5" opacity=".85"/>
+              <path id="tbWish" d="" stroke="var(--ink)" stroke-width="2.6"/>
+              <path id="tbLift" d="" stroke="var(--bronze)" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <path id="tbSheet" d="" stroke="var(--ink)" stroke-width="1.4"/>
+              <path id="tbChoke" d="" stroke="var(--mag)" stroke-width="1.6"/>
+              <path id="tbHal" d="" stroke="var(--blue)" stroke-width="1.2" opacity=".8"/>
+              <g id="tbWrinkles" stroke="var(--blue-dk)" stroke-width="1" opacity=".8"></g>
+            </g>
+            <g id="tbSideNotes"></g>
+          </svg>
+        </div>
+        <div class="panel panel--marks">
+          <span class="panel-label">Seen from above — a slice through the sail</span>
+          <svg id="tbTop" viewBox="-30 0 500 452" role="img" aria-label="Plan view showing sail depth, boom angle and wind direction">
+            <g fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round">
+              <path d="M230 24 C 300 70, 322 150, 320 236 C 319 300, 306 340, 296 366 L 164 366 C 154 340, 141 300, 140 236 C 138 150, 160 70, 230 24 Z" fill="var(--sheet)"/>
+              <path d="M230 24 V 366" stroke="var(--rule)" stroke-width="1" stroke-dasharray="6 6"/>
+              <path id="tbCounter" d="" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 5"/>
+              <circle cx="230" cy="84" r="6" fill="var(--ink)"/>
+              <path id="tbArmA" d="" stroke="var(--ink)" stroke-width="2.4"/>
+              <path id="tbArmB" d="" stroke="var(--ink)" stroke-width="2.4"/>
+              <path id="tbChord" d="" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 4"/>
+              <path id="tbCamber" d="" stroke="var(--blue-dk)" stroke-width="2.6"/>
+              <path id="tbDraft" d="" stroke="var(--mag)" stroke-width="1.4"/>
+              <path id="tbWind" d="" stroke="var(--blue)" stroke-width="2.2" fill="var(--blue)"/>
+            </g>
+            <g id="tbTopNotes"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="benchctl">
+        <div class="panel">
+          <span class="panel-label">Conditions</span>
+          <div class="seg" role="group" aria-label="Point of sail" id="posSeg"></div>
+          <div class="seg seg--wind" role="group" aria-label="Wind strength" id="windSeg"></div>
+        </div>
+
+        <div class="panel">
+          <span class="panel-label">The four lines</span>
+          <div id="sliders"></div>
+          <button class="ghostbtn" id="setTarget">Set all four to the recommended trim</button>
+        </div>
+
+        <div class="panel">
+          <span class="panel-label">What the boat is doing</span>
+          <div class="readrow"><span>Boom angle</span><b id="rdBoom">—</b></div>
+          <div class="readrow"><span>Deepest point of the sail</span><b id="rdDraft">—</b></div>
+          <div class="readrow"><span>Sail is</span><b id="rdShape">—</b></div>
+          <div class="bars">
+            <div class="barlabel"><span>Driving the boat forward</span><b id="rdDrive">—</b></div>
+            <div class="bar"><i id="barDrive" style="width:50%"></i></div>
+            <div class="barlabel"><span>Just heeling it over</span><b id="rdHeel">—</b></div>
+            <div class="bar bar--heel"><i id="barHeel" style="width:50%"></i></div>
+          </div>
+          <div id="coach"></div>
+        </div>
+      </div>
+    </div>
+    <p class="figcap">The dotted magenta line across the sail is a speed stripe — real Nonsuch sails have them sewn in so you can read the shape from the cockpit. The dashed grey line in the plan view marks the rail. Sighted from astern, the clew close hauled wants to sit about above the corner of the transom, and outside that line in very light and sloppy going.</p>
+  </div>
+</section>
+
+<section class="section" id="points">
+  <div class="wrap">
+    <span class="eyebrow">Points of sail</span>
+    <h2>Where the wind's effort actually goes</h2>
+    <p class="lede">A sail does two things at once: it drives the boat forward and it pushes it over sideways. The split depends entirely on your angle to the wind — and it is far more lopsided than most beginners expect. Tap a point of sail. Red is the ninety degrees you simply cannot sail in; amber is the narrow band at the edge of what the boat will do; everything blue is free sailing. The dashed lines sit ten degrees outside the red edge: point right at the limit and that is where you actually travel, so the red zone is effectively wider than it looks.</p>
+    <div class="rosewrap">
+      <div class="panel panel--marks">
+        <span class="panel-label">Wind from the top of the diagram</span>
+        <div class="viewstatus" id="roseStat"></div>
+        <div id="rose"></div>
+        <div class="rosekey">
+          <span style="--c:var(--mag)"><i></i>Can&rsquo;t sail here</span>
+          <span style="--c:var(--amber)"><i></i>The edge of what she&rsquo;ll do</span>
+          <span style="--c:var(--blue)"><i></i>Free sailing</span>
+          <span style="--c:var(--mag)"><i style="opacity:1;background:none;border:0;border-top:2px dashed var(--mag);height:0;border-radius:0"></i>Lost to leeway &mdash; you point at the red edge, you travel 10&deg; outside it</span>
+        </div>
+      </div>
+      <div><div class="acc" id="roseAcc"></div></div>
+    </div>
+    <div class="tip">
+      <h4>Two things the numbers hide</h4>
+      <p>Boats tack through <em>apparent</em> wind, and sailing towards it adds your own boat speed to what you feel — so upwind is always windier on deck than it is over the water, and your angle to the true wind is wider than the number on the diagram. Running away from it subtracts your speed, which is why a run feels gentle right up until you turn around. And heel costs you sail: at 20° of heel you have lost 6% of your sail area, at 25° about 10%, at 30° about 14%. Past roughly 20° the hull shape underwater changes too, and the boat needs more power to push the same speed.</p><p>And the boat does not go where it points. One owner beating up the Chesapeake swung his heading through only 60° but reckoned leeway added ten degrees a side, giving eighty between the courses actually made good. The consolation is that a Nonsuch tacks cheaply — no jib to trim means less speed lost each time — so more tacks cost you less than they would on a sloop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sequences">
+  <div class="wrap">
+    <span class="eyebrow">Sequences</span>
+    <h2>Raising, reefing, dropping</h2>
+    <p class="lede">These are the routines you will do every single time you sail. Each step now carries the clutch it lives at, taken from your own rigging plan — <em class="cl cl--p">port 1</em> is the halyard, <em class="cl cl--s">stbd 3</em> the choker, and so on. They are all in the same order for a reason: the choker comes off first and goes on last, because nothing else can move while the sail is stretched flat.</p>
+
+    <div class="seq">
+      <div class="seqhead">
+        <div class="seg" id="seqSeg" role="tablist" aria-label="Sequence"></div>
+        <button class="ghostbtn ghostbtn--sm" id="seqPlay" aria-label="Play or pause the sequence">Pause</button>
+      </div>
+      <div class="seqbody">
+        <div class="panel panel--marks">
+          <span class="panel-label" id="seqCaption">Head to wind, motoring slowly</span>
+          <svg id="seqArt" viewBox="0 0 400 400" role="img" aria-label="Animated diagram of the sail being raised, reefed and lowered">
+            <g fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M0 320 H400" stroke="var(--blue)" stroke-width="1" opacity=".35"/>
+              <path d="M50 292 C 160 298, 270 294, 348 286"/>
+              <path d="M348 286 C 353 300, 348 313, 338 320 C 260 330, 118 330, 57 313"/>
+              <path d="M50 292 L 57 313"/>
+              <path d="M120 292 L 127 276 L 274 272 L 280 288" stroke-width="1.2"/>
+              <path id="sqMast" d="M334 286 L 326 40" stroke-width="2.6"/>
+              <path id="sqCradleA" d="" stroke="var(--ink3)" stroke-width=".9"/>
+              <path id="sqCradleB" d="" stroke="var(--ink3)" stroke-width=".9"/>
+              <path id="sqSail" d="" fill="var(--sail)" fill-opacity=".92" stroke="var(--blue-dk)" stroke-width="1.4"/>
+              <g id="sqFlake"></g>
+              <path id="sqWish" d="" stroke="var(--ink)" stroke-width="2.6"/>
+              <path id="sqLift" d="" stroke="var(--bronze)" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <path id="sqHal" d="" stroke="var(--blue)" stroke-width="1.6"/>
+              <path id="sqChoke" d="" stroke="var(--mag)" stroke-width="1.8"/>
+              <g id="sqReefLines"></g>
+            </g>
+            <g id="sqPulse"></g>
+          </svg>
+        </div>
+        <div>
+          <ol class="steps" id="seqSteps"></ol>
+          <div id="seqNotes"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="twoup">
+      <div>
+        <h3>Reefing before you leave the dock</h3>
+        <p>If it is already blowing when you look at the harbour, put the first reef in tied up, and go sailing calm instead of wrestling.</p>
+        <ol class="steps steps--static">
+          <li><b>Haul the 1st tack line down hard</b> and cleat it, so the new tack sits as close as it can to the tack fitting at the mast.</li>
+          <li><b>Leave the dock and point into the wind</b>, exactly as you would to hoist normally.</li>
+          <li><b>Ease the choker off.</b></li>
+          <li><b>Hoist on the halyard with more tension than usual</b> — you want to see a vertical roll of cloth up the front edge. Cleat it.</li>
+          <li><b>Now</b> take up the 1st reef line until the back reef ring is about twelve inches above the wishbone. Cleat it.</li>
+          <li><b>Trim the mainsheet</b> for the course you're sailing.</li>
+          <li><b>Ease the topping lift.</b> <em class="cl cl--s">stbd 4</em></li>
+          <li><b>Take the choker up firmly</b> until the sail comes just off the wishbone, then read the shape as usual.</li>
+        </ol>
+        <div class="caution">
+          <h4>Caution — order matters here</h4>
+          <p>Do not tighten the reef line while you're still at the dock. With no wind load in the sail it is very easy to over-tighten it, and over-tightening can collapse the wishbone inward.</p>
+        </div>
+      </div>
+      <div>
+        <h3>When to reef, not how</h3>
+        <p>Wind pressure does not rise in step with wind speed — it rises with the <em>square</em> of it. Double the wind and you have quadrupled the load on the sail.</p>
+        <table class="wtab">
+          <thead><tr><th>Conditions</th><th>Speed</th><th>Pressure on the sail</th></tr></thead>
+          <tbody>
+            <tr><td>Pleasant sailing breeze</td><td>about 10 kn</td><td>~ ½ lb / sq ft</td></tr>
+            <tr class="hi"><td>Limit of un-reefed sailing</td><td>about 20 kn</td><td>~ 2 lb / sq ft</td></tr>
+            <tr><td>Bad storm</td><td>about 60 kn</td><td>~ 15 lb / sq ft</td></tr>
+            <tr><td>Hurricane</td><td>100–120 kn</td><td>40–50 lb / sq ft</td></tr>
+          </tbody>
+        </table>
+        <p>The Nonsuch has two fairly shallow reefs. The first takes away about <b>36%</b> of the sail. The second takes a further <b>31%</b>, so double-reefed you are down to roughly a third of full sail.</p>
+        <div class="caution">
+          <h4>Caution — reef early, especially downwind</h4>
+          <p>Most crews leave it far too late, and downwind almost everybody does, because a run in rising wind feels deceptively easy. Err on the safe side. The only thing to balance against it: keep enough sail up to drive the boat through a confused sea, even if that is not the comfortable choice.</p>
+        </div>
+        <div class="caution">
+          <h4>Caution — second reef, boom in the water</h4>
+          <p>Deep-reefed and rolling in a seaway, the outer end of the wishbone can dip into the water. Slacken the choker while you pull the clew down: that pushes the wishbone forward and shortens how far it sticks out behind the mast. Take the choker back up once the reef is in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gybe">
+  <div class="wrap">
+    <span class="eyebrow">Turning downwind</span>
+    <h2>The gybe everybody warns you about</h2>
+    <p class="lede">You will hear that a Nonsuch cannot be gybed. It can. What it cannot survive is an <em>uncontrolled</em> one — with this much sail area on an unstayed mast and no way to rig a preventer, letting that wishbone fly across on its own is how rigs get hurt. Both turns below are safe, and both put the boom across with the load off it. The difference is which end of the boat goes through the wind, and how far round you turn to do it: a gybe swings the <em>stern</em> through and turns about 80°; the chicken gybe puts the <em>bow</em> through and takes roughly 270° the other way.</p>
+
+    <div class="gy">
+      <div class="seg" id="gySeg" role="tablist" aria-label="Turn type"></div>
+      <div class="gybody">
+        <div class="panel panel--marks">
+          <span class="panel-label" id="gyCaption">Controlled gybe</span>
+          <svg id="gyArt" viewBox="0 0 420 460" role="img" aria-label="Animated overhead view of a controlled gybe"></svg>
+        </div>
+        <div>
+          <h3 id="gyTitle">Controlled gybe</h3>
+          <ol class="steps steps--static" id="gySteps"></ol>
+          <div id="gyNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cautions">
+  <div class="wrap">
+    <span class="eyebrow">Standing orders</span>
+    <h2>Every warning on one screen</h2>
+    <p class="lede">These are the things that break sails, break rigs, or ruin an afternoon. Read them before your first sail, and again before your first windy one.</p>
+    <div class="cgrid" id="cautionGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="glossary">
+  <div class="wrap">
+    <span class="eyebrow">Glossary</span>
+    <h2>Plain English</h2>
+    <p class="lede">Every term used on this page, in the order you'll meet them.</p>
+    <dl class="gloss" id="glossList"></dl>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="eyebrow">Sources</p>
+    <p>Built from two documents you'll want to keep aboard: <b>Nonsuch — Sailing Made Easy</b>, the original Hinterhoeller Yachts owner's brochure with its rigging, hoisting, lowering and reef sequences; and <b>Sailing a Nonsuch Cat Boat</b> by Allen R. Carpenter of <i>Avata</i>, NS30 #64, itself an amalgamation of Hinterhoeller material, notes from sail designer Ed Botterell and his own years on the boat, revised by Mark Powers in December 2016. The windward figures are corroborated by the International Nonsuch Association discussion group thread “Nonsuch pointing abilities?”, where owners report both the 45° angle and the leeway that widens it. Page <b>45.2 of the Nonsuch Ultra 30 owner\u2019s manual</b> \u2014 the reefing sequence sheet \u2014 supplied by the owner and used for the manual reef tab and the line names.</p>
+    <p class="fine">This page is a plain-language study aid, not a substitute for either document, for a sail-trim session with an experienced Nonsuch owner, or for your own boat's manuals. Figures such as length, beam and sail area vary between the Classic, Ultra and later versions — check the specification for the actual hull you are buying.</p>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s,r){return (r||document).querySelector(s);};
+var rad = function(d){return d*Math.PI/180;};
+var clamp = function(v,a,b){return Math.max(a,Math.min(b,v));};
+function pt(x,y){return x.toFixed(1)+' '+y.toFixed(1);}
+
+/* ============================================================
+   1. ANATOMY  (clone the hero drawing, add hotspots)
+   ============================================================ */
+var PARTS = [
+ {n:'Unstayed mast', x:700, y:204, d:'A tapered aluminium spar with no wires holding it up. It carries the whole rig on its own, and it is meant to bend: as the wind builds the top bows away, which flattens the sail and lets the back edge open. On a wire-rigged boat you would fight that. Here it is the rig helping you.'},
+ {n:'Wishbone boom', x:513, y:254, d:'Two curved arms, one each side of the sail, joined at the aft end. The sail runs between them. It does a boom\u2019s job of holding the bottom of the sail out, but because it can be pushed forward and aft it also controls how deep the sail is.'},
+ {n:'Head', x:676, y:76, d:'The top corner of the sail, where the halyard attaches. Everything on the sail is named by its corners and its edges \u2014 learn six words and the rest of the manual reads easily.'},
+ {n:'Tack', x:692, y:338, d:'The bottom front corner, down at the base of the mast. When you reef, a second tack ring further up the sail gets hauled down to sit in almost the same place.'},
+ {n:'Clew', x:346, y:242, d:'The back bottom corner, out at the aft end of the wishbone. Sighted from astern, close hauled, it should sit roughly above the corner of the transom \u2014 your eyeball check that the sheet is about right. Further out than that in very light and sloppy going.'},
+ {n:'Luff', x:706, y:268, d:'The front edge of the sail, running up the mast on slides. The halyard tensions it. Loose and it goes wrinkly or scallops between the slides; tight and the sail\u2019s belly moves forward toward the mast.'},
+ {n:'Leech', x:470, y:150, d:'The back edge, from head to clew. This is the working part of the sail \u2014 far more important than the front edge, which spends its life in the disturbed air behind the mast. An open, breathing leech is fast. A shut one is slow.'},
+ {n:'Foot', x:520, y:292, d:'The bottom edge, from tack to clew. The choker stretches it. This is the edge that gets permanently ruined if you leave choker tension on while the boat sits in its slip.'},
+ {n:'Halyard', x:714, y:212, d:'The line that hoists the sail and then tensions the front edge. Once you are sailing it is a shape control, not just a hoisting rope \u2014 more halyard drags the sail\u2019s belly forward.'},
+ {n:'Choker', x:674, y:314, d:'The line that pushes the wishbone fore and aft. Haul it and the sail goes flat and the leech pulls down; ease it and the sail bellies out. It is doing the work that an outhaul and a boom vang do on other boats.'},
+ {n:'Topping lift', x:598, y:105, d:'Runs from the masthead to the aft end of the wishbone and carries its weight. In light air a little tension lifts the wishbone just enough to stop it dragging the leech shut. Going to windward you want none of it at all.'},
+ {n:'Mainsheet', x:283, y:294, d:'The line you actually hold. Downwind it lets the boom out and pulls it in; upwind it pulls the boom down as much as in, controlling how much the top of the sail twists away. It is the one control that never reaches the cabin top and never enters a clutch: a triangle from the aft end of the wishbone down to two points on the aft deck, then round a block on the starboard quarter and forward to a cleat about halfway along the starboard cockpit side, with a winch just beyond it. Only two parts bear on the boom, so it is a two-to-one. Modest purchase, but the canted wishbone already self-vangs, so there is no vang load in the sheet to fight.'},
+ {n:'Cradle lines', x:513, y:262, d:'Jacklines slung from one arm of the wishbone across to the other, hanging below the spar in a row \u2014 five of them on the bigger boats. They make a hammock under the sail, and because the sail is loose-footed it drops straight in and folds itself. This is the whole reason nobody goes forward on a Nonsuch, and why a reef parks itself instead of needing to be tied. Not adjustable, and nothing leads aft.'},
+ {n:'Hanger lines', x:668, y:246, d:'A pair of fixed-length lines from the mast to the forward end of the wishbone, with a third restraining it from below. They set the height of that end permanently \u2014 which is exactly why the choker can only move the spar fore and aft, and why you control the sail\u2019s depth but not its twist. Under load the sail pushes the spar up and forward and tensions all three at once.'}
+];
+(function(){
+  var src = $('#rigArt'); var host = $('#anatomyArt');
+  if(!src || !host) return;
+  var c = src.cloneNode(true);
+  c.removeAttribute('id');
+  Array.prototype.forEach.call(c.querySelectorAll('[id]'), function(el){el.removeAttribute('id');});
+  var lab = c.querySelector('.labels');
+  var NS='http://www.w3.org/2000/svg';
+  PARTS.forEach(function(p,i){
+    var g=document.createElementNS(NS,'g');
+    g.setAttribute('class','hotspot'); g.setAttribute('tabindex','0');
+    g.setAttribute('role','button'); g.setAttribute('aria-label',p.n);
+    var ci=document.createElementNS(NS,'circle');
+    ci.setAttribute('cx',p.x); ci.setAttribute('cy',p.y); ci.setAttribute('r','10');
+    var t=document.createElementNS(NS,'text');
+    t.setAttribute('x',p.x); t.setAttribute('y',p.y+3.2);
+    t.setAttribute('text-anchor','middle'); t.textContent=String(i+1);
+    g.appendChild(ci); g.appendChild(t); lab.appendChild(g);
+    function pick(){selectPart(i);}
+    g.addEventListener('click',pick);
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+  });
+  host.appendChild(c);
+
+  var GROUPS={0:'The spar and boom',2:'The three corners of the sail',5:'The three edges of the sail',
+              8:'The four lines you touch every sail',12:'Fixed rigging you don\u2019t adjust'};
+  window.groupOf=function(i){var g='';Object.keys(GROUPS).forEach(function(k){if(i>=+k)g=GROUPS[k];});return g;};
+  var list=$('#partList');
+  PARTS.forEach(function(p,i){
+    if(GROUPS[i]){
+      var h=document.createElement('li');
+      h.className='partgroup'; h.textContent=GROUPS[i];
+      list.appendChild(h);
+    }
+    var li=document.createElement('li');
+    var b=document.createElement('button');
+    b.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+p.n;
+    b.addEventListener('click',function(){selectPart(i);});
+    li.appendChild(b); list.appendChild(li);
+  });
+  window.selectPart=function(i){
+    var p=PARTS[i];
+    $('#partKicker').textContent=groupOf(i)+' \u00b7 '+String(i+1).padStart(2,'0')+' of '+PARTS.length;
+    $('#partTitle').textContent=p.n;
+    $('#partBody').textContent=p.d;
+    Array.prototype.forEach.call(host.querySelectorAll('.hotspot'),function(el,j){el.classList.toggle('on',j===i);});
+    Array.prototype.forEach.call(list.querySelectorAll('button'),function(el,j){el.classList.toggle('on',j===i);});
+  };
+  selectPart(1);
+})();
+
+/* ============================================================
+   2. HERO draw-in
+   ============================================================ */
+(function(){
+  var paths = document.querySelectorAll('#rigDraw .dw');
+  if(reduce || !paths.length) return;
+  Array.prototype.forEach.call(paths,function(p,i){
+    var dashed = p.getAttribute('stroke-dasharray');
+    if(dashed){ p.style.opacity='0'; p.style.transition='opacity .7s ease '+(0.5+i*0.05)+'s'; return; }
+    var L;
+    try{ L=p.getTotalLength(); }catch(e){ return; }
+    p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+    p.style.transition='stroke-dashoffset 1.15s cubic-bezier(.4,0,.2,1) '+(i*0.06)+'s';
+    if(p.classList.contains('sailfill')){
+      p.style.fillOpacity='0';
+      p.style.transition+=', fill-opacity .9s ease '+(i*0.06+0.5)+'s';
+    }
+  });
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    Array.prototype.forEach.call(paths,function(p){
+      if(p.getAttribute('stroke-dasharray') && p.style.opacity==='0'){ p.style.opacity=''; return; }
+      p.style.strokeDashoffset='0';
+      if(p.classList.contains('sailfill')) p.style.fillOpacity='0.85';
+    });
+  });});
+})();
+
+/* ============================================================
+   3. TRIM BENCH
+   ============================================================ */
+var POS=[
+ {n:'Close hauled', boom:18, heel:60, wind:45},
+ {n:'Close reach',  boom:26, heel:50, wind:62},
+ {n:'Beam reach',   boom:45, heel:45, wind:90},
+ {n:'Broad reach',  boom:68, heel:21, wind:135},
+ {n:'Run',          boom:87, heel:8.5, wind:172}
+];
+var WINDS=['Light air','Moderate','Heavy'];
+var TARGET=[
+ /* light */ [{h:48,c:34,t:0},{h:48,c:32,t:45},{h:45,c:28,t:60},{h:42,c:22,t:70},{h:40,c:20,t:75}],
+ /* mod   */ [{h:64,c:55,t:0},{h:63,c:52,t:24},{h:60,c:46,t:40},{h:56,c:38,t:55},{h:54,c:35,t:60}],
+ /* heavy */ [{h:88,c:78,t:0},{h:88,c:76,t:0},{h:85,c:70,t:10},{h:82,c:62,t:25},{h:80,c:68,t:20}]
+];
+var LINES=[
+ {k:'hal',n:'Halyard',c:'var(--blue)',s:'front edge'},
+ {k:'cho',n:'Choker',c:'var(--mag)',s:'flat or full'},
+ {k:'top',n:'Topping lift',c:'var(--bronze)',s:'leech'},
+ {k:'she',n:'Mainsheet',c:'var(--ink)',s:'angle'}
+];
+var S={pos:0, wind:1, hal:64, cho:55, top:0, she:80};
+
+function targetVals(){
+  var t=TARGET[S.wind][S.pos];
+  return {hal:t.h, cho:t.c, top:t.t, she:Math.round(100-POS[S.pos].boom/0.92)};
+}
+function buildSegs(){
+  var a=$('#posSeg'), b=$('#windSeg');
+  POS.forEach(function(p,i){
+    var el=document.createElement('button'); el.type='button'; el.textContent=p.n;
+    el.setAttribute('aria-pressed', i===S.pos?'true':'false');
+    el.addEventListener('click',function(){S.pos=i;syncSegs();applyTarget(true);});
+    a.appendChild(el);
+  });
+  WINDS.forEach(function(w,i){
+    var el=document.createElement('button'); el.type='button'; el.textContent=w;
+    el.setAttribute('aria-pressed', i===S.wind?'true':'false');
+    el.addEventListener('click',function(){S.wind=i;syncSegs();applyTarget(true);});
+    b.appendChild(el);
+  });
+}
+function syncSegs(){
+  Array.prototype.forEach.call($('#posSeg').children,function(el,i){el.setAttribute('aria-pressed', i===S.pos?'true':'false');});
+  Array.prototype.forEach.call($('#windSeg').children,function(el,i){el.setAttribute('aria-pressed', i===S.wind?'true':'false');});
+}
+function buildSliders(){
+  var host=$('#sliders');
+  LINES.forEach(function(L){
+    var d=document.createElement('div'); d.className='sl'; d.style.setProperty('--c',L.c);
+    d.innerHTML='<div class="slhead"><b>'+L.n+'</b><i>'+L.s+'</i></div>'+
+      '<div class="sltrack"><span class="ghost" data-g="'+L.k+'"></span>'+
+      '<input type="range" min="0" max="100" step="1" data-k="'+L.k+'" aria-label="'+L.n+' tension"></div>';
+    host.appendChild(d);
+  });
+  Array.prototype.forEach.call(host.querySelectorAll('input'),function(inp){
+    inp.value=S[inp.dataset.k];
+    inp.addEventListener('input',function(){S[inp.dataset.k]=+inp.value; render();});
+  });
+}
+var tweening=null;
+function applyTarget(animate){
+  var t=targetVals();
+  if(reduce||!animate){ S.hal=t.hal;S.cho=t.cho;S.top=t.top;S.she=t.she; syncSliders(); render(); return; }
+  var from={hal:S.hal,cho:S.cho,top:S.top,she:S.she}, t0=performance.now(), dur=520;
+  if(tweening) cancelAnimationFrame(tweening);
+  (function step(now){
+    var k=clamp((now-t0)/dur,0,1), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    ['hal','cho','top','she'].forEach(function(p){S[p]=Math.round(from[p]+(t[p]-from[p])*e);});
+    syncSliders(); render();
+    if(k<1) tweening=requestAnimationFrame(step);
+  })(t0);
+}
+function syncSliders(){
+  Array.prototype.forEach.call(document.querySelectorAll('#sliders input'),function(i){i.value=S[i.dataset.k];});
+}
+function syncGhosts(){
+  var t=targetVals();
+  Array.prototype.forEach.call(document.querySelectorAll('#sliders .ghost'),function(g){
+    g.style.left='calc(8px + '+(t[g.dataset.g]/100)+' * (100% - 16px))';
+  });
+}
+function bez3(p0,p1,p2,p3,t){
+  var m=1-t;
+  return {x:m*m*m*p0.x+3*m*m*t*p1.x+3*m*t*t*p2.x+t*t*t*p3.x,
+          y:m*m*m*p0.y+3*m*m*t*p1.y+3*m*t*t*p2.y+t*t*t*p3.y};
+}
+function driveLoss(o){
+  if(o<=0) return Math.min(92,(-o)*3.4);
+  var p=[[0,0],[5,33],[10,50],[20,70],[45,90]];
+  for(var i=0;i<p.length-1;i++){ if(o<=p[i+1][0]){ return p[i][1]+(p[i+1][1]-p[i][1])*(o-p[i][0])/(p[i+1][0]-p[i][0]); } }
+  return 92;
+}
+var NS='http://www.w3.org/2000/svg';
+function svgText(host,x,y,txt,cls){
+  var t=document.createElementNS(NS,'text');
+  t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('class','svgnote '+(cls||''));
+  t.textContent=txt; host.appendChild(t);
+}
+function render(){
+  syncGhosts();
+  var bend=[5,11,22][S.wind];
+  var boomDeg=(100-S.she)*0.92;
+  var depth=26-S.cho*0.21;
+  var draft=clamp(0.44-0.11*(S.hal-50)/50-0.06*(S.cho-50)/50+0.09*(S.she-50)/50,0.24,0.62);
+
+  /* ---- side view ---- */
+  var headX=418-bend, headY=52;
+  var tack={x:428,y:282};
+  var mastCtl={x:424-bend*0.55,y:170};
+  $('#tbMast').setAttribute('d','M430 292 Q '+pt(mastCtl.x,mastCtl.y)+' '+pt(418-bend,46));
+  var tip={x:150-S.cho*0.10, y:196-S.top*0.30+S.she*0.16};
+  var head={x:headX,y:headY};
+  var vx=tip.x-head.x, vy=tip.y-head.y, vl=Math.hypot(vx,vy);
+  var nx=-vy/vl, ny=vx/vl;
+  var leechOff=34+S.top*0.12-S.she*0.06;
+  var lc={x:(head.x+tip.x)/2+nx*leechOff, y:(head.y+tip.y)/2+ny*leechOff};
+  var fx=tack.x-tip.x, fy=tack.y-tip.y, fl=Math.hypot(fx,fy);
+  var fn={x:-fy/fl,y:fx/fl};
+  var footOff=12+(100-S.cho)*0.12;
+  var fc={x:(tip.x+tack.x)/2+fn.x*footOff, y:(tip.y+tack.y)/2+fn.y*footOff};
+  $('#tbSail').setAttribute('d','M '+pt(head.x,head.y)+' Q '+pt(lc.x,lc.y)+' '+pt(tip.x,tip.y)+
+    ' Q '+pt(fc.x,fc.y)+' '+pt(tack.x,tack.y)+' Q '+pt(mastCtl.x-1,mastCtl.y)+' '+pt(head.x,head.y)+' Z');
+  var s1a={x:424-bend*0.5,y:150}, s1b={x:head.x+vx*0.52+nx*leechOff*0.6, y:head.y+vy*0.52+ny*leechOff*0.6};
+  var s2a={x:426-bend*0.3,y:218}, s2b={x:head.x+vx*0.86+nx*leechOff*0.3, y:head.y+vy*0.86+ny*leechOff*0.3};
+  $('#tbStripe').setAttribute('d','M '+pt(s1a.x,s1a.y)+' L '+pt(s1b.x,s1b.y)+' M '+pt(s2a.x,s2a.y)+' L '+pt(s2b.x,s2b.y));
+  var wf={x:424-bend*0.35-S.cho*0.04, y:244};
+  $('#tbWish').setAttribute('d','M '+pt(wf.x,wf.y)+' Q '+pt((wf.x+tip.x)/2,(wf.y+tip.y)/2-14)+' '+pt(tip.x,tip.y));
+  $('#tbLift').setAttribute('d','M '+pt(418-bend,46)+' L '+pt(tip.x,tip.y));
+  $('#tbSheet').setAttribute('d','M '+pt(tip.x,tip.y)+' L 252 296 M '+pt(tip.x+13,tip.y+3)+' L 266 297 M 246 296 h 26');
+  $('#tbChoke').setAttribute('d','M '+pt(wf.x,wf.y)+' Q '+pt(wf.x-9,268)+' 424 290');
+  $('#tbHal').setAttribute('d','M '+pt(head.x+2,head.y+2)+' L 429 290');
+  var w=$('#tbWrinkles'); w.innerHTML='';
+  if(S.hal<42){
+    var n=Math.ceil((42-S.hal)/7);
+    for(var i=0;i<n;i++){
+      var yy=100+i*34;
+      var p=document.createElementNS(NS,'path');
+      p.setAttribute('d','M '+(424-bend*0.4)+' '+yy+' q -9 -4 -18 0 q -9 4 -18 0');
+      p.setAttribute('fill','none');
+      w.appendChild(p);
+    }
+  } else if(S.hal>82){
+    var p2=document.createElementNS(NS,'path');
+    p2.setAttribute('d','M '+(420-bend*0.5)+' 70 Q '+(414-bend*0.6)+' 170 '+(418-bend*0.3)+' 268');
+    p2.setAttribute('fill','none'); p2.setAttribute('stroke-width','2');
+    w.appendChild(p2);
+  }
+  var sn=$('#tbSideNotes'); sn.innerHTML='';
+  if(S.wind===2) svgText(sn, 300, 40, 'mast bends \u2014 the rig depowering itself');
+  if(S.hal<42) svgText(sn, 300, 118, 'wrinkles \u2014 needs halyard','svgnote--w');
+  if(S.hal>82) svgText(sn, 292, 78, 'hard roll behind the mast');
+  if(S.top>8 && S.pos===0) svgText(sn, 190, 150, 'topping lift on upwind \u2014 wrong','svgnote--w');
+
+  /* ---- plan view ---- */
+  var M={x:230,y:84}, R=209, th=rad(boomDeg);
+  var clew={x:230-R*Math.sin(th), y:84+R*Math.cos(th)};
+  var cvx=clew.x-M.x, cvy=clew.y-M.y, cvl=Math.hypot(cvx,cvy);
+  var pn={x:-cvy/cvl, y:cvx/cvl};
+  $('#tbChord').setAttribute('d','M '+pt(M.x,M.y)+' L '+pt(clew.x,clew.y));
+  $('#tbCounter').setAttribute('d','M 166 62 L 166 384');
+  var P0=M,P3=clew;
+  var P1={x:M.x+cvx*(draft*0.72)+pn.x*depth*1.33, y:M.y+cvy*(draft*0.72)+pn.y*depth*1.33};
+  var P2={x:clew.x-cvx*((1-draft)*0.72)+pn.x*depth*1.33, y:clew.y-cvy*((1-draft)*0.72)+pn.y*depth*1.33};
+  $('#tbCamber').setAttribute('d','M '+pt(P0.x,P0.y)+' C '+pt(P1.x,P1.y)+' '+pt(P2.x,P2.y)+' '+pt(P3.x,P3.y));
+  var W0={x:M.x+cvx*0.08,y:M.y+cvy*0.08}, wm={x:(W0.x+clew.x)/2,y:(W0.y+clew.y)/2}, aw=12;
+  $('#tbArmA').setAttribute('d','M '+pt(W0.x,W0.y)+' Q '+pt(wm.x+pn.x*aw*2,wm.y+pn.y*aw*2)+' '+pt(clew.x,clew.y));
+  $('#tbArmB').setAttribute('d','M '+pt(W0.x,W0.y)+' Q '+pt(wm.x-pn.x*aw*2,wm.y-pn.y*aw*2)+' '+pt(clew.x,clew.y));
+  var dp=bez3(P0,P1,P2,P3,draft), cp={x:M.x+cvx*draft, y:M.y+cvy*draft};
+  $('#tbDraft').setAttribute('d','M '+pt(cp.x,cp.y)+' L '+pt(dp.x,dp.y));
+  var aw2=rad(POS[S.pos].wind), C={x:230,y:200}, RR=182;
+  var ws={x:C.x+Math.sin(aw2)*RR, y:C.y-Math.cos(aw2)*RR};
+  var wd={x:-Math.sin(aw2), y:Math.cos(aw2)};
+  var we={x:ws.x+wd.x*62, y:ws.y+wd.y*62};
+  var ap={x:-wd.y,y:wd.x};
+  $('#tbWind').setAttribute('d','M '+pt(ws.x,ws.y)+' L '+pt(we.x,we.y)+
+    ' M '+pt(we.x,we.y)+' L '+pt(we.x-wd.x*11+ap.x*6, we.y-wd.y*11+ap.y*6)+
+    ' L '+pt(we.x-wd.x*11-ap.x*6, we.y-wd.y*11-ap.y*6)+' Z');
+  var tn=$('#tbTopNotes'); tn.innerHTML='';
+  svgText(tn, ws.x-14, ws.y-8, 'wind');
+  svgText(tn, clamp(dp.x-20,-22,330), dp.y-9, Math.round(draft*100)+'% deep here');
+  var shape = depth>17?'bellied out over the wishbone': (depth>11?'just touching the wishbone':'pulled flat, off the wishbone');
+  svgText(tn, -22, 420, shape);
+  if(boomDeg<17) svgText(tn, -22, 436, 'clew is inboard of the rail','svgnote--w');
+
+  /* ---- readouts ---- */
+  var over=POS[S.pos].boom-boomDeg;
+  var loss=driveLoss(over);
+  var heelBase=POS[S.pos].heel;
+  var drive=(100-heelBase)*(1-loss/100);
+  var heel=100-drive;
+  $('#rdBoom').textContent=Math.round(boomDeg)+'\u00b0 off the centreline';
+  $('#rdDraft').textContent=Math.round(draft*100)+'% aft of the mast';
+  $('#rdShape').textContent=shape;
+  $('#rdDrive').textContent=Math.round(drive)+'%';
+  $('#rdHeel').textContent=Math.round(heel)+'%';
+  $('#barDrive').style.width=drive.toFixed(1)+'%';
+  $('#barHeel').style.width=heel.toFixed(1)+'%';
+
+  /* ---- coach ---- */
+  var warn=[], note=[], ok=[];
+  if(S.pos===0 && S.top>8) warn.push('No topping lift going to windward \u2014 none at all. Ease it right off.');
+  if(S.she>93) warn.push('Never haul the boom to the centreline. The sail stalls and the boat stops.');
+  if(boomDeg<17 && S.pos<=1) warn.push('The clew is inboard of the rail line. Whatever you gain in pointing you lose in speed \u2014 and a slow keel slides sideways, so you never get to where you are pointing anyway.');
+  if(over>3) warn.push('Over-trimmed by about '+Math.round(over)+'\u00b0. Roughly '+Math.round(loss)+'% of your forward drive has turned into heel.');
+  if(over<-4) note.push('Eased too far \u2014 the front of the sail is shaking. Trim in until the shaking just stops, and no further.');
+  if(S.wind===2 && S.hal<70) warn.push('In this breeze the mast is bent and the belly of the sail is sliding aft. Far more halyard than feels normal \u2014 enough to raise a hard vertical wrinkle behind the mast.');
+  if(S.hal<30) note.push('Horizontal wrinkles along the front edge. Take up the halyard until they go, then add about three more inches.');
+  else if(S.hal<42) note.push('The luff is scalloping between the sail slides. A little more halyard.');
+  if(S.hal>88 && S.wind===0) note.push('That is heavy-air halyard tension. In this air it is more than you need \u2014 and it costs you power low down.');
+  if(S.cho<20 && S.wind===2) warn.push('Far too much belly for this wind. Take up the choker: it flattens the sail and pulls the leech down, which is exactly what depowers the rig.');
+  if(S.cho>70 && S.wind===0) note.push('Flat as a board in light air. Ease the choker until the sail bellies out over the top of the wishbone. It looks wrong. It goes faster.');
+  if(S.pos>=3 && S.top<20 && S.wind<2) note.push('Downwind in light air the weight of the wishbone is dragging the leech shut. Take up the topping lift until the back of the sail opens.');
+  if(S.pos>=3) note.push('There is no way to rig a preventer on this boat. Steer a steady course and watch the wind, because an accidental gybe here can hurt the rig.');
+  if(S.top>25 && S.wind===2) note.push('You do not need the topping lift in a breeze \u2014 there is plenty of wind in the sail to hold the leech open. Let it right off.');
+  var t=targetVals();
+  if(Math.abs(S.hal-t.hal)<7 && Math.abs(S.cho-t.cho)<7 && Math.abs(S.top-t.top)<9 && Math.abs(S.she-t.she)<5)
+    ok.push('That is the trim. Now watch it \u2014 an over-tight leech kills the speed of a Nonsuch as fast as a fixed three-bladed propeller, and the leech changes every time the wind does.');
+  var msgs=[].concat(warn.map(function(m){return['warn',m];}), ok.map(function(m){return['ok',m];}), note.map(function(m){return['note',m];})).slice(0,4);
+  var c=$('#coach'); c.innerHTML='';
+  msgs.forEach(function(m){
+    var d=document.createElement('div'); d.className='msg msg--'+m[0]; d.textContent=m[1]; c.appendChild(d);
+  });
+}
+if($('#tbSide')){
+  buildSegs(); buildSliders(); $('#setTarget').addEventListener('click',function(){applyTarget(true);});
+  render();
+}
+
+/* ============================================================
+   4. POINTS OF SAIL ROSE
+   ============================================================ */
+var ROSE=[
+ {a0:45,a1:56, i:0, c:'var(--amber)', body:'About 45\u00b0 off the wind, tacking through roughly 90\u00b0. Owners confirm the figure and one reports doing better still \u2014 but read it as a best case: decent breeze, flat water, deep keel. In chop or very light air she will not sail as close, and the shoal-draft version with its shallower rudder never points as high. It is also <em>apparent</em> wind, so the true angle is wider. And the dashed lines matter: leeway costs roughly ten degrees a side, so your track through the water is wider than your heading. Flatten the sail, no topping lift at all, clew about over the transom corner, and accept the angle \u2014 do not squeeze.'},
+ {a0:56,a1:78, i:1, c:'var(--blue)', body:'Ease the sheet until the front of the sail just shakes, then trim back in until it stops. Then ease the choker and add topping lift to put some curve back in. In chop, deliberately ease the halyard a touch: it moves the power forward where it punches through waves, at the price of a little pointing.'},
+ {a0:78,a1:106,i:2, c:'var(--blue)', body:'The fast, comfortable point of sail. Keep luff tension to the minimum that avoids scallops. Ease the choker so the sail rests against the wishbone, and play the sheet so the wind meets the front of the sail on a tangent. Aim for a smooth, continuous curve from mast to leech with the deepest point about 40% aft.'},
+ {a0:106,a1:150,i:3, c:'var(--blue)', body:'Pay the sheet out until the boom is nearly square to the boat. Ease the choker so the sail lies on the wishbone and add topping lift to put curve in \u2014 trimmed properly it should look almost like a spinnaker. Only 21% of the sail\u2019s force is heeling you now, which is why a broad reach feels so easy and why people forget to reef.'},
+ {a0:150,a1:180,i:4, c:'var(--blue)', body:'Boom right out, and the wind is simply pushing. The brochure\u2019s advice is to haul the choker aft to flatten the sail and get the most projected area facing the wind; sailing it fast means playing the topping lift for curve instead. Either way this is the point of sail where the sail\u2019s force barely heels you at all \u2014 and where an unexpected gybe does the most damage.'}
+];
+(function(){
+  var host=$('#rose'); if(!host) return;
+  var cx=140, cy=200, R=140;
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox','0 0 460 372'); svg.setAttribute('role','img');
+  svg.setAttribute('aria-label','Points of sail with the share of the sail\u2019s force that heels the boat');
+  function polar(a,r){return {x:cx+r*Math.sin(rad(a)), y:cy-r*Math.cos(rad(a))};}
+  function wedge(a0,a1){
+    var p0=polar(a0,R), p1=polar(a1,R);
+    return 'M '+pt(cx,cy)+' L '+pt(p0.x,p0.y)+' A '+R+' '+R+' 0 0 1 '+pt(p1.x,p1.y)+' Z';
+  }
+  function wedgeM(a0,a1){
+    var p0=polar(-a1,R), p1=polar(-a0,R);
+    return 'M '+pt(cx,cy)+' L '+pt(p0.x,p0.y)+' A '+R+' '+R+' 0 0 1 '+pt(p1.x,p1.y)+' Z';
+  }
+  var ng=document.createElementNS(NS,'path');
+  ng.setAttribute('d',wedge(-45,45)); ng.setAttribute('fill','var(--mag)');
+  ng.setAttribute('fill-opacity','.2'); ng.setAttribute('stroke','var(--mag)');
+  ng.setAttribute('stroke-width','1.4'); ng.setAttribute('stroke-opacity','.55');
+  svg.appendChild(ng);
+  var t0=document.createElementNS(NS,'text');
+  t0.setAttribute('x',cx); t0.setAttribute('y',cy-92); t0.setAttribute('text-anchor','middle');
+  t0.setAttribute('class','roselab'); t0.setAttribute('fill','var(--mag)');
+  t0.setAttribute('style','font-weight:600'); t0.textContent='NO-GO \u00b7 ABOUT 45\u00b0 EACH SIDE';
+  svg.appendChild(t0);
+  ROSE.forEach(function(r,i){
+    [wedge(r.a0,r.a1), wedgeM(r.a0,r.a1)].forEach(function(d,k){
+      var p=document.createElementNS(NS,'path');
+      p.setAttribute('d',d); p.setAttribute('class','sector'); p.dataset.i=i;
+      p.style.setProperty('--sc', r.c);
+      p.setAttribute('tabindex','0'); p.setAttribute('role','button');
+      p.setAttribute('aria-label',POS[r.i].n);
+      svg.appendChild(p);
+    });
+  });
+  ROSE.forEach(function(r,i){
+    var mid=(r.a0+r.a1)/2, p=polar(mid,R*0.78);
+    var g=document.createElementNS(NS,'g');
+    g.setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+') rotate('+mid+')');
+    var hull=document.createElementNS(NS,'path');
+    hull.setAttribute('d','M0 -13 C 7 -4, 8 6, 6 12 L -6 12 C -8 6, -7 -4, 0 -13 Z');
+    hull.setAttribute('fill','var(--sheet)'); hull.setAttribute('stroke','var(--ink)'); hull.setAttribute('stroke-width','1.2');
+    var boom=document.createElementNS(NS,'path');
+    var ba=POS[r.i].boom;
+    boom.setAttribute('d','M0 -7 L '+(Math.sin(rad(ba))*20).toFixed(1)+' '+(-7+Math.cos(rad(ba))*20).toFixed(1));
+    boom.setAttribute('stroke', r.c==='var(--amber)'?'var(--amber)':'var(--blue-dk)');
+    boom.setAttribute('stroke-width','1.8'); boom.setAttribute('fill','none');
+    g.appendChild(hull); g.appendChild(boom); g.setAttribute('pointer-events','none');
+    svg.appendChild(g);
+    var lp=polar(mid,R*1.06);
+    var tx=document.createElementNS(NS,'text');
+    tx.setAttribute('x',clamp(lp.x,8,436)); tx.setAttribute('y',lp.y+4);
+    tx.setAttribute('class','roselab'); tx.dataset.l=i;
+    tx.style.setProperty('--sc', r.c);
+    tx.setAttribute('text-anchor', mid>120?'middle':'start');
+    tx.textContent=POS[r.i].n.toUpperCase()+' \u00b7 '+POS[r.i].heel+'%';
+    svg.appendChild(tx);
+  });
+  /* leeway: the band between where you point (45) and where you go (55) */
+  [1,-1].forEach(function(sgn){
+    var p45=polar(45*sgn,R*0.70), p55=polar(55*sgn,R*0.70);
+    var band=document.createElementNS(NS,'path');
+    band.setAttribute('d','M '+pt(cx,cy)+' L '+pt(p45.x,p45.y)+
+      ' A '+(R*0.70)+' '+(R*0.70)+' 0 0 '+(sgn>0?1:0)+' '+pt(p55.x,p55.y)+' Z');
+    band.setAttribute('fill','var(--mag)'); band.setAttribute('fill-opacity','.3');
+    band.setAttribute('stroke','none'); band.setAttribute('pointer-events','none');
+    svg.appendChild(band);
+    var lw=document.createElementNS(NS,'path');
+    lw.setAttribute('d','M '+pt(cx,cy)+' L '+pt(p55.x,p55.y));
+    lw.setAttribute('stroke','var(--mag)'); lw.setAttribute('stroke-width','1.5');
+    lw.setAttribute('stroke-dasharray','5 4'); lw.setAttribute('fill','none');
+    lw.setAttribute('pointer-events','none');
+    svg.appendChild(lw);
+  });
+  var lt=document.createElementNS(NS,'text');
+  var lp=polar(50,R*0.76);
+  lt.setAttribute('x',lp.x+4); lt.setAttribute('y',lp.y-3);
+  lt.setAttribute('class','roselab'); lt.setAttribute('fill','var(--mag)');
+  lt.setAttribute('style','font-weight:600'); lt.setAttribute('pointer-events','none');
+  lt.textContent='+10\u00b0 LEEWAY';
+  svg.appendChild(lt);
+  var wa=document.createElementNS(NS,'path');
+  wa.setAttribute('d','M 26 24 L 26 78 M 26 78 L 21 68 M 26 78 L 31 68');
+  wa.setAttribute('stroke','var(--blue)'); wa.setAttribute('stroke-width','2.2'); wa.setAttribute('fill','none');
+  svg.appendChild(wa);
+  var wt=document.createElementNS(NS,'text');
+  wt.setAttribute('x',10); wt.setAttribute('y',16); wt.setAttribute('class','roselab'); wt.textContent='WIND';
+  svg.appendChild(wt);
+  host.appendChild(svg);
+  var accHost=$('#roseAcc'), accItems=[];
+  ROSE.forEach(function(r,i){
+    var P=POS[r.i];
+    var d=document.createElement('details');
+    d.className='accitem'; d.style.setProperty('--c', r.c);
+    var sum=document.createElement('summary');
+    sum.innerHTML='<span class="tri"></span><span class="chip"></span>'+P.n+
+                  '<span class="pct">'+P.heel+'%</span>';
+    d.appendChild(sum);
+    var body=document.createElement('div');
+    body.className='body';
+    body.innerHTML='<div class="heelnum"><b>'+P.heel+'%</b><span>of the sail\u2019s force is spent heeling the boat, not driving it forward</span></div><p>'+r.body+'</p>';
+    d.appendChild(body);
+    d.addEventListener('toggle',function(){
+      if(d.open){
+        accItems.forEach(function(o){ if(o!==d && o.open) o.open=false; });
+        markRose(i);
+      } else if(!accItems.some(function(o){return o.open;})) {
+        markRose(-1);
+      }
+    });
+    accItems.push(d); accHost.appendChild(d);
+  });
+
+  function markRose(i){
+    Array.prototype.forEach.call(svg.querySelectorAll('.sector'),function(el){
+      el.classList.toggle('on', i>=0 && +el.dataset.i===i);
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll('[data-l]'),function(el){
+      el.classList.toggle('on', i>=0 && +el.dataset.l===i);
+    });
+    var st=$('#roseStat'); if(!st) return;
+    if(i<0){
+      st.style.setProperty('--c','var(--rule)');
+      st.innerHTML='<i></i>Showing <b>all five</b> \u2014 open one below to highlight it';
+    } else {
+      st.style.setProperty('--c', ROSE[i].c);
+      st.innerHTML='<i></i><b>'+POS[ROSE[i].i].n+'</b> \u00b7 '+POS[ROSE[i].i].heel+'% heeling';
+    }
+  }
+
+  /* clicking a slice opens its row, so the two stay in step */
+  Array.prototype.forEach.call(svg.querySelectorAll('.sector'),function(el){
+    el.addEventListener('click',function(){
+      var i=+el.dataset.i;
+      accItems[i].open = !accItems[i].open;
+      if(accItems[i].open) accItems[i].scrollIntoView({block:'nearest'});
+    });
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+    });
+  });
+  markRose(-1);
+})();
+
+/* ============================================================
+   5. SEQUENCES
+   ============================================================ */
+var SEQ={
+ raise:{name:'Raise the sail', notes:'<div class="tip"><h4>Two habits that make this easy</h4><p>The topping lift is pre-set once, so that it just takes the weight of the wishbone \u2014 you should not have to touch it to hoist. And steer the boat under power, slowly, bow into the wind. Speed increases the motion, and in rough water everything is much harder if you go fast.</p></div>',
+  steps:[
+   {t:'<b>Motor slowly, bow into the wind.</b> Let the sheet run loose so the wishbone can line itself up with the wind and the sail comes straight up out of the cradle lines.', h:0.05, a:null, cap:'Head to wind, under power, slowly'},
+   {t:'<b>Slacken the choker.</b> <em class="cl cl--s">stbd 3</em> Nothing can move while the bottom of the sail is stretched flat.', h:0.05, a:'choke', cap:'Choker off'},
+   {t:'<b>Raise the sail on the main halyard.</b> <em class="cl cl--p">port 1</em> Straight up, out of the cradle lines.', h:0.72, a:'hal', cap:'Hoisting'},
+   {t:'<b>Tension the halyard</b> until the horizontal wrinkles along the front edge disappear \u2014 then take up about three more inches. Enough to stop the luff scalloping between the slides, and no more.', h:1, a:'hal', cap:'Halyard tension'},
+   {t:'<b>Take up the choker</b> <em class="cl cl--s">stbd 3</em> to set the depth for the conditions. You are sailing.', h:1, a:'choke', cap:'Choker on \u2014 sailing'}
+  ]},
+ reef:{name:'Reef \u2014 manual', notes:'<div class="tip"><h4>This is the factory sequence, word for word</h4><p>Six steps, from page 45.2 of the Nonsuch Ultra 30 owner\u2019s manual. The same wording appears in the Hinterhoeller brochure, which adds: <b>same sequence for the second reef.</b> Note what is <em>not</em> in it \u2014 the manual never mentions the topping lift, and it assumes you have already eased the sheet. Owners add both. The next tab shows what they do instead, and it is the version to learn first.</p></div><div class="tip"><h4>Where to point while you do it</h4><p>Steer a close reach with most of the sail flogging, carrying just enough speed to keep steerage. A novice might run the engine and add a touch of power for the first few tries \u2014 there is nothing wrong with that.</p></div>',
+  steps:[
+   {t:'<b>Slacken the choker line.</b> <em class="cl cl--s">stbd 3</em>', h:1, a:'choke', cap:'Choker off'},
+   {t:'<b>Lower the main halyard.</b> <em class="cl cl--p">port 1</em> The excess sail self-flakes into the cradle lines \u2014 you do not go forward and you do not tie anything.', h:0.74, a:'hal', cap:'Halyard down'},
+   {t:'<b>Haul in and cleat the 1st tack line,</b> <em class="cl cl--p">port 2</em> bringing the new tack to the tack fitting.', h:0.74, a:'tack', reef:1, cap:'New tack to the tack fitting'},
+   {t:'<b>Tension the main halyard.</b> <em class="cl cl--p">port 1</em>', h:0.74, a:'hal', reef:1, cap:'Halyard re-tensioned'},
+   {t:'<b>Haul in and cleat the 1st reef line.</b> <em class="cl cl--s">stbd 1</em> This is the one at the back of the sail \u2014 the manual calls it simply the reef line, not the clew line.', h:0.74, a:'clew', reef:1, cap:'1st reef line in'},
+   {t:'<b>Tension the choker</b> <em class="cl cl--s">stbd 3</em> for proper sail draft.', h:0.74, a:'choke', reef:1, cap:'Choker on \u2014 sailing reefed'}
+  ]},
+ reefx:{name:'Reef \u2014 owners\u2019 method', notes:'<div class="tip"><h4>What the owners changed, and why it works</h4><p>The manual never mentions the topping lift. Owners on the Nonsuch association group add it, and the reason is mechanical: reefing pulls the clew reef ring down toward the wishbone, and the wishbone is heavy. Take its weight on the topping lift first \u2014 better still, lift it until the gap between the reef ring and its block is as small as you can make it \u2014 and you are no longer hauling the sail down against the whole weight of the spar. One owner\u2019s summary: play with the topping lift to minimise that distance, secure the reef, then loosen the topping lift and let the sail carry the boom again.</p></div><div class="tip"><h4>You should not need a winch for this</h4><p>Owners report reefing by hand on boats this size, provided three things are true first: the sail is at an angle to the wind so the pressure is off it, the topping lift is up a bit, and the choker is eased. If you find yourself reaching for a winch handle, something earlier in the sequence has not been done. Grinding a reef line hard is how the wishbone gets over-loaded.</p></div><div class="caution"><h4>Caution \u2014 twelve inches is a proxy, not the target</h4><p>The rule of thumb is to stop the clew reef ring about a foot above the wishbone, and pulling it right down risks collapsing the arms inward. But owners find real sails vary \u2014 the same reef has been reported sitting anywhere from a few inches to nearly two feet above the spar, depending on who cut the sail. The number is standing in for the actual goal: <b>the reefed sail should hold the wishbone at about the height it had under full sail.</b> Judge it by where the wishbone ends up, and use your own boat\u2019s figure once you have found it.</p></div>',
+  steps:[
+   {t:'<b>Ease the mainsheet</b> until the sail is luffing lightly and the wishbone is free to rise. This is the step the manual leaves out, and everything after it depends on it.', h:1, a:'sheet', cap:'Load off the sail'},
+   {t:'<b>Slacken the choker.</b> <em class="cl cl--s">stbd 3</em>', h:1, a:'choke', cap:'Choker off'},
+   {t:'<b>Take up the topping lift</b> <em class="cl cl--s">stbd 4</em> until the gap between the reef ring and its block is as small as you can make it. The wishbone is now carried by a line you control, not by the sail.', h:1, a:'top', cap:'Wishbone lifted to meet the reef'},
+   {t:'<b>Ease the main halyard</b> <em class="cl cl--p">port 1</em> until the tack reef ring is down near the tack fitting.', h:0.74, a:'hal', cap:'Halyard eased'},
+   {t:'<b>Haul in and cleat the 1st tack line,</b> <em class="cl cl--p">port 2</em> bringing the new tack to the tack fitting.', h:0.74, a:'tack', reef:1, cap:'New tack home'},
+   {t:'<b>Re-tension the main halyard.</b> <em class="cl cl--p">port 1</em> Harder than usual \u2014 look for a vertical roll of cloth up the front edge.', h:0.74, a:'hal', reef:1, cap:'Halyard re-tensioned'},
+   {t:'<b>Haul in and cleat the 1st reef line.</b> <em class="cl cl--s">stbd 1</em> With the wishbone already lifted, this should come in by hand.', h:0.74, a:'clew', reef:1, cap:'Reef line in'},
+   {t:'<b>Ease the topping lift</b> <em class="cl cl--s">stbd 4</em> until it is no longer supporting the wishbone and the sail is carrying it again. Skip this and you have a bagged-out foot and a dead leech.', h:0.74, a:'top', reef:1, cap:'Topping lift eased \u2014 sail takes the weight'},
+   {t:'<b>Take up the choker</b> <em class="cl cl--s">stbd 3</em> and re-trim the mainsheet. Read the shape as you would under full sail.', h:0.74, a:'choke', reef:1, cap:'Choker on \u2014 sailing reefed'}
+  ]},
+ lower:{name:'Drop the sail', notes:'<div class="caution"><h4>Caution \u2014 before you drop anything</h4><p>Check the topping lift is cleated securely, then tie the boom off to the port or starboard transom corner or a mooring cleat and tension the sheet. That stabilises the wishbone. A loose wishbone swinging across a cockpit full of people is the single most avoidable injury on this boat.</p></div><div class="caution"><h4>Caution \u2014 and then let it all off again</h4><p>A hard pull on the choker tidies the flaked sail, and the brochure tells you to do it. Just do not leave it there. Before you walk away, ease the choker completely \u2014 a sail left stretched at rest, week after week, ends up permanently stretched along the foot.</p></div>',
+  steps:[
+   {t:'<b>Head to wind, or simply ease the sheet</b> until the sail is flagging. Prepare the boom as above.', h:1, a:'sheet', cap:'Sail flagging'},
+   {t:'<b>Slacken the choker.</b> <em class="cl cl--s">stbd 3</em>', h:1, a:'choke', cap:'Choker off'},
+   {t:'<b>Let the main halyard run.</b> <em class="cl cl--p">port 1</em> It should already be flaked so it runs clean, without a knot halfway down.', h:0.4, a:'hal', cap:'Halyard running'},
+   {t:'<b>The sail flakes itself into the cradle lines.</b> This is the party trick, and it is why people single-hand these boats. Nobody goes forward.', h:0.05, a:null, cap:'Self-flaking into the cradle lines'},
+   {t:'<b>Tension the choker</b> <em class="cl cl--s">stbd 3</em> to stretch the bundle tidy, tie the halyard round the flaked sail at about the companionway, and take up the pick-up halyard so the flake is clear of the helmsman\u2019s line of sight.', h:0.05, a:'choke', cap:'Stowed'}
+  ]}
+};
+(function(){
+  var host=$('#seqArt'); if(!host) return;
+  var keys=['raise','reef','reefx','lower'], cur='raise', idx=0, timer=null, playing=!reduce;
+  var segHost=$('#seqSeg');
+  keys.forEach(function(k,i){
+    var b=document.createElement('button'); b.type='button'; b.textContent=SEQ[k].name;
+    b.setAttribute('aria-selected', i===0?'true':'false'); b.setAttribute('role','tab');
+    b.addEventListener('click',function(){cur=k; idx=0; syncSeg(); build(); show();});
+    segHost.appendChild(b);
+  });
+  function syncSeg(){Array.prototype.forEach.call(segHost.children,function(el,i){el.setAttribute('aria-selected', keys[i]===cur?'true':'false');});}
+  var stepsHost=$('#seqSteps');
+  function build(){
+    stepsHost.innerHTML=''; stepsHost.className='steps steps--interactive';
+    SEQ[cur].steps.forEach(function(s,i){
+      var li=document.createElement('li'); li.innerHTML=s.t;
+      li.addEventListener('click',function(){idx=i; show(); pause();});
+      stepsHost.appendChild(li);
+    });
+    $('#seqNotes').innerHTML=SEQ[cur].notes;
+  }
+  var ACT={choke:{x:334,y:266},hal:{x:329,y:150},top:{x:222,y:128},sheet:{x:150,y:246},tack:{x:332,y:272},clew:{x:130,y:196}};
+  function show(){
+    var s=SEQ[cur].steps[idx];
+    Array.prototype.forEach.call(stepsHost.children,function(li,i){li.classList.toggle('on',i===idx);});
+    $('#seqCaption').textContent=s.cap;
+    var h=s.h, reef=s.reef?1:0;
+    var tackY=reef?268:278, clewP=reef?{x:132,y:192}:{x:112,y:206};
+    var top=278-h*226;
+    var sail=$('#sqSail');
+    if(top<204){
+      sail.setAttribute('d','M '+pt(327,top)+' Q '+pt(190,(top+clewP.y)/2-24)+' '+pt(clewP.x,clewP.y)+
+        ' Q '+pt(230,tackY+6)+' '+pt(332,tackY)+' L '+pt(327,top)+' Z');
+      sail.setAttribute('opacity','1');
+    } else { sail.setAttribute('d',''); sail.setAttribute('opacity','0'); }
+    $('#sqWish').setAttribute('d','M 330 246 Q 220 212 112 206');
+    $('#sqLift').setAttribute('d','M 326 40 L 112 206');
+    $('#sqHal').setAttribute('d','M 328 '+Math.max(top,46).toFixed(0)+' L 334 282');
+    $('#sqChoke').setAttribute('d','M 330 246 Q 322 264 336 282');
+    $('#sqCradleA').setAttribute('d','M 329 106 L 250 232');
+    $('#sqCradleB').setAttribute('d','M 329 106 L 168 216');
+    var fl=$('#sqFlake'); fl.innerHTML='';
+    var bulk=(1-Math.min(h/0.45,1));
+    if(bulk>0.02){
+      for(var i=0;i<3;i++){
+        var p=document.createElementNS(NS,'path');
+        var off=6+i*7*bulk;
+        p.setAttribute('d','M 330 '+(246+off)+' Q 220 '+(214+off*1.6)+' 112 '+(206+off));
+        p.setAttribute('fill','none'); p.setAttribute('stroke','var(--blue-dk)');
+        p.setAttribute('stroke-width',(1+1.6*bulk).toFixed(1)); p.setAttribute('opacity',(0.35+0.5*bulk).toFixed(2));
+        fl.appendChild(p);
+      }
+    }
+    var rl=$('#sqReefLines'); rl.innerHTML='';
+    if(reef){
+      var r1=document.createElementNS(NS,'path');
+      r1.setAttribute('d','M 332 268 L 334 284'); r1.setAttribute('stroke','var(--mag)'); r1.setAttribute('stroke-width','2');
+      var r2=document.createElementNS(NS,'path');
+      r2.setAttribute('d','M 132 192 L 118 206'); r2.setAttribute('stroke','var(--mag)'); r2.setAttribute('stroke-width','2');
+      var r3=document.createElementNS(NS,'path');
+      r3.setAttribute('d','M 332 268 Q 230 254 132 192'); r3.setAttribute('stroke','var(--ink3)');
+      r3.setAttribute('stroke-width','1'); r3.setAttribute('stroke-dasharray','3 3'); r3.setAttribute('fill','none');
+      rl.appendChild(r3); rl.appendChild(r1); rl.appendChild(r2);
+    }
+    var pl=$('#sqPulse'); pl.innerHTML='';
+    if(s.a && ACT[s.a]){
+      var c=document.createElementNS(NS,'circle');
+      c.setAttribute('cx',ACT[s.a].x); c.setAttribute('cy',ACT[s.a].y); c.setAttribute('r','9');
+      c.setAttribute('fill','none'); c.setAttribute('stroke','var(--mag)'); c.setAttribute('stroke-width','2');
+      if(!reduce){
+        var an=document.createElementNS(NS,'animate');
+        an.setAttribute('attributeName','r'); an.setAttribute('values','7;15;7');
+        an.setAttribute('dur','1.6s'); an.setAttribute('repeatCount','indefinite');
+        var an2=document.createElementNS(NS,'animate');
+        an2.setAttribute('attributeName','opacity'); an2.setAttribute('values','1;.15;1');
+        an2.setAttribute('dur','1.6s'); an2.setAttribute('repeatCount','indefinite');
+        c.appendChild(an); c.appendChild(an2);
+      }
+      pl.appendChild(c);
+    }
+  }
+  function tick(){ idx=(idx+1)%SEQ[cur].steps.length; show(); }
+  function play(){ playing=true; $('#seqPlay').textContent='Pause'; clearInterval(timer); timer=setInterval(tick,3200); }
+  function pause(){ playing=false; $('#seqPlay').textContent='Play'; clearInterval(timer); }
+  $('#seqPlay').addEventListener('click',function(){ playing?pause():play(); });
+  build(); show();
+  if(reduce){ pause(); } else { play(); }
+})();
+
+/* ============================================================
+   6. GYBING
+   ============================================================ */
+var GY={
+ gybe:{name:'Controlled gybe', cap:'Controlled gybe \u2014 stern through the wind',
+  path:'M 110 25 C 175 100, 250 165, 258 240 C 265 320, 205 385, 150 445',
+  boom:[[0,-88],[0.24,-88],[0.40,-20],[0.50,-6],[0.526,0],[0.55,6],[0.62,20],[0.80,88],[1,88]],
+  marks:[[0.30,'HAUL THE BOOM IN','end'],[0.526,'STERN THROUGH THE WIND','mid'],[0.82,'EASE OUT AGAIN','start']],
+  steps:['<b>Check your course and the wind</b> before you touch anything. There is no preventer on this boat, so your steering is the safety system.',
+   '<b>Haul the boom right in</b>, to the close-hauled position, more or less on the centreline. In anything but very light air the boat keeps driving along your course even with the boom in like that.',
+   '<b>Turn so the stern passes through the wind.</b> The boom flips across to the new side. In heavy air keep a hand on the sheet to take the snap out of it.',
+   '<b>Let the mainsheet out</b> on the new side, set the sail up for running again, and carry on.'],
+  note:'<div class="tip"><h4>In light air, don\u2019t bother going all the way in</h4><p>With very little wind the load on the rig is small. Somewhere between the broad-reach position and close hauled is plenty.</p></div><div class="caution"><h4>Caution \u2014 what actually breaks rigs</h4><p>A Nonsuch gybes perfectly well; owners do it all the time without damage. What it will not tolerate is the uncontrolled version, where the wishbone crosses on its own with the sheet fully out. Never let the boom cross with the sheet eased.</p></div>'},
+ tack:{name:'Tack downwind (chicken gybe)', cap:'Chicken gybe \u2014 about 270\u00b0, bow through the wind',
+  path:'M 40 25 C 100 70, 170 108, 232 142 C 296 176, 362 160, 388 114 C 400 82, 390 46, 354 34 C 320 24, 290 44, 282 80 C 272 128, 150 300, 70 440',
+  boom:[[0,-86],[0.16,-84],[0.26,-62],[0.33,-38],[0.385,-16],[0.415,0],[0.445,16],[0.50,40],[0.56,66],[0.64,86],[1,86]],
+  marks:[[0.415,'HEAD TO WIND','mid'],[0.20,'HEAD UP, TRIMMING IN','start'],[0.78,'BEAR AWAY, EASING','end']],
+  steps:['<b>Decide early and commit.</b> You are turning away from the gybe and going the long way round \u2014 about 270\u00b0, three-quarters of a circle. Make sure you have the sea room, because you will end up well off your line before you come back to it.',
+   '<b>Head up, trimming as you go.</b> Run to broad reach to beam reach to close hauled. The sheet comes in the whole time, so the sail is never eased and swinging \u2014 this is the part that makes the manoeuvre safe.',
+   '<b>Tack.</b> Bow straight through the eye of the wind, exactly like any upwind tack. The boom crosses near the centreline with the load off it, which is the entire point: no snap, no shock into the rig.',
+   '<b>Bear away on the new tack, easing as you go,</b> until you are back down on your new downwind course.'],
+  note:'<div class="tip"><h4>Why sailors call it the chicken gybe</h4><p>It is the same result as a gybe reached the opposite way. A gybe swings the stern through the wind and turns perhaps 90\u00b0; this turns roughly 270\u00b0 the other way and puts the bow through instead. You pay in distance, time and sea room. You buy a boom that crosses trimmed in, with no load on it.</p></div><div class="tip"><h4>The heavy-weather choice</h4><p>The brochure recommends this in hard weather. But there is a trap: going the long way round is only safer if the sheet actually comes in as you head up. Fall into a lazy turn with the sail still eased and you can pass through downwind on the way \u2014 which is an accidental gybe, and in a big breeze that puts more stress on the rig than a properly executed one would have.</p></div>'}
+};
+(function(){
+  var host=$('#gyArt'); if(!host) return;
+  var cur='gybe', raf=null, t0=null, DUR=11000;
+  var segHost=$('#gySeg');
+  Object.keys(GY).forEach(function(k,i){
+    var b=document.createElement('button'); b.type='button'; b.textContent=GY[k].name;
+    b.setAttribute('role','tab'); b.setAttribute('aria-selected', i===0?'true':'false');
+    b.addEventListener('click',function(){cur=k; Array.prototype.forEach.call(segHost.children,function(el,j){el.setAttribute('aria-selected', Object.keys(GY)[j]===cur?'true':'false');}); draw(); t0=null;});
+    segHost.appendChild(b);
+  });
+  var pathEl, boat, boomEl;
+  function draw(){
+    var g=GY[cur];
+    host.innerHTML='';
+    $('#gyCaption').textContent=g.cap;
+    $('#gyTitle').textContent=g.name;
+    var ol=$('#gySteps'); ol.innerHTML=''; ol.className='steps steps--static';
+    g.steps.forEach(function(s){var li=document.createElement('li'); li.innerHTML=s; ol.appendChild(li);});
+    $('#gyNote').innerHTML=g.note;
+    var wa=document.createElementNS(NS,'path');
+    wa.setAttribute('d','M 370 18 L 370 92 M 370 92 L 364 79 M 370 92 L 376 79');
+    wa.setAttribute('stroke','var(--blue)'); wa.setAttribute('stroke-width','2.4'); wa.setAttribute('fill','none');
+    host.appendChild(wa);
+    var wt=document.createElementNS(NS,'text');
+    wt.setAttribute('x',348); wt.setAttribute('y',12); wt.setAttribute('class','svgnote'); wt.textContent='WIND';
+    host.appendChild(wt);
+    pathEl=document.createElementNS(NS,'path');
+    pathEl.setAttribute('d',g.path); pathEl.setAttribute('fill','none');
+    pathEl.setAttribute('stroke','var(--rule)'); pathEl.setAttribute('stroke-width','1.5');
+    pathEl.setAttribute('stroke-dasharray','5 6');
+    host.appendChild(pathEl);
+    var l1=document.createElementNS(NS,'text');
+    l1.setAttribute('x',10); l1.setAttribute('y',36); l1.setAttribute('class','svgnote'); l1.textContent='OLD COURSE';
+    host.appendChild(l1);
+    var l2=document.createElementNS(NS,'text');
+    l2.setAttribute('x',cur==='gybe'?176:14); l2.setAttribute('y',452); l2.setAttribute('class','svgnote'); l2.textContent='NEW COURSE';
+    host.appendChild(l2);
+    if(g.marks){
+      var Ltot=pathEl.getTotalLength();
+      g.marks.forEach(function(m){
+        var q=pathEl.getPointAtLength(Ltot*m[0]);
+        var dot=document.createElementNS(NS,'circle');
+        dot.setAttribute('cx',q.x); dot.setAttribute('cy',q.y); dot.setAttribute('r','3.4');
+        dot.setAttribute('fill','var(--mag)');
+        host.appendChild(dot);
+        var tx=document.createElementNS(NS,'text');
+        var anc = m[2]==='mid' ? 'middle' : (m[2]==='end' ? 'end' : 'start');
+        var dx = m[2]==='mid' ? 0 : (m[2]==='end' ? -9 : 9);
+        tx.setAttribute('x',q.x+dx); tx.setAttribute('y',q.y + (m[2]==='mid' ? -11 : 4));
+        tx.setAttribute('text-anchor',anc); tx.setAttribute('class','svgnote svgnote--w');
+        tx.textContent=m[1];
+        host.appendChild(tx);
+      });
+    }
+    boat=document.createElementNS(NS,'g');
+    var hull=document.createElementNS(NS,'path');
+    hull.setAttribute('d','M0 -20 C 11 -7, 12 9, 9 19 L -9 19 C -12 9, -11 -7, 0 -20 Z');
+    hull.setAttribute('fill','var(--sheet)'); hull.setAttribute('stroke','var(--ink)'); hull.setAttribute('stroke-width','1.5');
+    var mast=document.createElementNS(NS,'circle');
+    mast.setAttribute('cx',0); mast.setAttribute('cy',-11); mast.setAttribute('r','2.6'); mast.setAttribute('fill','var(--ink)');
+    boomEl=document.createElementNS(NS,'path');
+    boomEl.setAttribute('stroke','var(--blue-dk)'); boomEl.setAttribute('stroke-width','2.6');
+    boomEl.setAttribute('fill','none'); boomEl.setAttribute('stroke-linecap','round');
+    boat.appendChild(hull); boat.appendChild(mast); boat.appendChild(boomEl);
+    host.appendChild(boat);
+    place(reduce?0.42:0);
+  }
+  function boomAngle(t){
+    var k=GY[cur].boom;
+    for(var i=0;i<k.length-1;i++){
+      if(t<=k[i+1][0]){
+        var f=(t-k[i][0])/(k[i+1][0]-k[i][0]);
+        return k[i][1]+(k[i+1][1]-k[i][1])*f;
+      }
+    }
+    return k[k.length-1][1];
+  }
+  function place(t){
+    var L=pathEl.getTotalLength();
+    var p=pathEl.getPointAtLength(L*t);
+    var p2=pathEl.getPointAtLength(Math.min(L,L*t+2));
+    var ang=Math.atan2(p2.y-p.y,p2.x-p.x)*180/Math.PI+90;
+    boat.setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+') rotate('+ang.toFixed(1)+') scale(1.35)');
+    var b=boomAngle(t);
+    boomEl.setAttribute('d','M 0 -11 L '+(-Math.sin(rad(b))*32).toFixed(1)+' '+(-11+Math.cos(rad(b))*32).toFixed(1));
+  }
+  function loop(ts){
+    if(t0===null) t0=ts;
+    var t=((ts-t0)%DUR)/DUR;
+    place(t);
+    raf=requestAnimationFrame(loop);
+  }
+  draw();
+  if(!reduce) raf=requestAnimationFrame(loop);
+})();
+
+/* ============================================================
+   7. CAUTIONS + GLOSSARY
+   ============================================================ */
+var CAUTIONS=[
+ ['Ease the choker at rest \u2014 always','Leaving choker tension on in the slip, to hold the mainsheet off the bimini frame, stretches the bottom of the sail permanently. Once it is stretched, the sail will never take up a proper shape again. Completely ease the choker whenever you are not sailing.'],
+ ['You cannot heave-to','Many owners have tried. Without a headsail to back against the mainsail it simply cannot be done. The most you can achieve is a slow forereach \u2014 so plan your heavy-weather tactics around that, not around parking the boat.'],
+ ['There is no preventer','Nothing can be rigged to stop the wishbone crossing on its own. Downwind, good course-keeping is the safety system, and an accidental gybe can damage the rig \u2014 especially in heavy air.'],
+ ['Never haul the boom to the centreline','The sail stalls and the boat stops. Pointing cannot be improved by bringing the wishbone end inboard of the counter; whatever you gain theoretically, you lose in the boat speed the keel needs to stop you sliding sideways.'],
+ ['Don\u2019t pinch','About 45\u00b0 apparent is the best you will do going to windward, in decent breeze and flat water \u2014 and that is a floor, not a target to beat. Add roughly ten degrees a side for leeway and the track is wider again. A Nonsuch sails best when you stop trying to squeeze, and every source on the boat says the same.'],
+ ['No topping lift going to windward','In light air the topping lift is the secret of the whole rig. Upwind it should have no tension on it whatsoever.'],
+ ['An over-tight leech is slow','A shut leech kills the speed of a Nonsuch as fast as a fixed three-bladed propeller. Keep the back edge open and on the edge of stability \u2014 which means constant attention, not one setting.'],
+ ['Reef early, especially downwind','Wind pressure rises with the square of wind speed: double the wind, quadruple the load. About 20 knots is the limit of un-reefed sailing. Most crews leave it far too late, and downwind almost everyone does.'],
+ ['Reef line: stop twelve inches above the wishbone','No lower. Pulling the ring down to the wishbone risks collapsing the arms inward under the loads. And do not tighten the clew reef line at the dock \u2014 with no load in the sail it is very easy to over-tighten.'],
+ ['Deep-reefed, watch the boom end','Under the second reef, rolling in a seaway, the outer end of the wishbone can dip in the water. Slacken the choker while you haul the reef line in; that pushes the wishbone forward and shortens its reach behind the mast.'],
+ ['Secure the boom before you drop the sail','Check the topping lift is cleated, tie the boom off to a transom corner or mooring cleat, and tension the sheet. That stabilises the wishbone before anything starts moving.'],
+ ['Raise and lower slowly, head to wind','Motor slowly with the bow into the wind. Speed increases the boat\u2019s motion, and in rough water every job on this list becomes much harder if you rush the boat through it.'],
+ ['Inspect the mainsheet snap shackle','The sheet dead-ends on the aft deck, commonly at a snap shackle. On one boat in the range that shackle failed under way, leaving a single part and half the purchase \u2014 and both sailors aboard admitted afterwards they had each been quietly wondering whether a snap shackle belonged there. One of them for eighteen years. Look at yours, and consider replacing it with something solid.'],
+ ['Check the topping lift block is the right way up','A reported fault on these boats: a topping lift block installed upside down, which caused twisting and a lot of friction. If your topping lift is unaccountably hard to adjust, look at the block before you blame the line. The same inspection turned up a missing wire preventer \u2014 a safety line between the topping lift tackle and the wishbone that keeps the spar from dropping if the tackle lets go. It is a heavy boom to have come down on someone.'],
+ ['Ease the topping lift after every reef','Owners describe the whole trick as: lift the wishbone to meet the reef, secure the reef, then let the topping lift back off so the sail carries the spar again. Leaving it loaded is the commonest way to finish a reef with a bagged foot and a shut leech \u2014 and a shut leech kills the speed of a Nonsuch.'],
+ ['The circled numbers are places, not steps','On the brochure\u2019s rigging drawings the numbers beside each instruction repeat \u2014 \u2460 \u2461 \u2462 \u2461 \u2463 \u2460 down the reef sequence. They are not step numbers. Each one keys to a spot on the drawing: \u2460 is the choker, \u2461 the halyard, and so on. Read them as a map of where your hands go, and follow the written order top to bottom.'],
+ ['Talk the landing through first','Before you dock, agree the sequence with whoever is aboard and get the fenders and lines ready. Coming alongside parallel to a dock \u2014 especially with an offshore wind or a current \u2014 the first line ashore should be the one from the midship cleat.']
+];
+(function(){
+  var g=$('#cautionGrid'); if(!g) return;
+  CAUTIONS.forEach(function(c){
+    var d=document.createElement('div'); d.className='caution';
+    d.innerHTML='<h4>Caution</h4><h3 style="font-size:1.02rem;margin:0 0 6px">'+c[0]+'</h3><p>'+c[1]+'</p>';
+    g.appendChild(d);
+  });
+})();
+
+var GLOSS=[
+ ['Cat rig','One mast, set right forward, carrying one sail. No jib.'],
+ ['Unstayed mast','A mast with no supporting wires. It stands on its own and bends under load, which on this boat is a design feature.'],
+ ['Wishbone boom','The twin curved arms that straddle the sail and meet at the aft end.'],
+ ['Luff','The front edge of the sail.'],
+ ['Leech','The back edge of the sail. The most powerful part of it.'],
+ ['Foot','The bottom edge of the sail.'],
+ ['Head, tack, clew','The three corners: top, bottom-front, bottom-back.'],
+ ['Draft','The depth of the curve in the sail \u2014 how \u201cdished\u201d it is \u2014 and, when people say \u201cdraft position\u201d, where that deepest point sits between mast and leech.'],
+ ['Twist','The way the top of the sail falls away to leeward relative to the bottom. Some is good; too much spills all your power.'],
+ ['Vang','A control that pulls down on the boom to stop the leech opening. On a Nonsuch the choker does this job.'],
+ ['Outhaul','A control that stretches the foot of the sail flat. On a Nonsuch, also the choker.'],
+ ['Cunningham','A second, lower point of pull on the front edge, used to add luff tension without touching the halyard \u2014 handy when the halyard is under load.'],
+ ['Cradle lines','Jacklines slung from one arm of the wishbone across to the other, hanging below the spar to make a hammock under the sail. Because the sail is loose-footed it drops straight into them and folds itself. People call them lazy jacks, but ordinary lazy jacks run from the mast to the boom \u2014 these run side to side, which is what makes them a cradle. <i>Cradle lines</i> is the manual\u2019s name.'],
+ ['Shortening sail','The traditional umbrella term for reducing sail area when the wind gets up. Reefing is the particular method; shortening sail is the intention. Useful because the word already carries the judgement \u2014 if you are shortening sail, you have decided the sail is too big for the conditions.'],
+ ['Breezing up','Sailors are deliberately understated about wind. It <i>breezes up</i>, <i>freshens</i>, or <i>pipes up</i>; a rough day is <i>a blow</i>. Formally the scale runs through fresh breeze, strong breeze and near gale \u2014 but nobody says that out loud.'],
+ ['Pointing','How close to the wind the boat will sail. On a Nonsuch, about 45\u00b0 apparent in good conditions \u2014 worse in chop, in very light air, and on the shoal-draft version. Trying to beat it costs more in speed than it gains in angle, which is why every source on this boat says do not pinch.'],
+ ['Leeway','The sideways slip of the boat through the water, so your track is always downwind of your heading. Owners of these boats reckon on roughly ten degrees a side going to windward, which is why a 90\u00b0 tack on the compass makes good rather less.'],
+ ['Course made good','Where you actually went, as opposed to where the bow was pointing. Heading minus leeway, plus whatever the current did.'],
+ ['Cringle','A reinforced eye in a sail \u2014 a hole ringed with metal or heavy stitching, strong enough to take a line pulling hard. Your sail has them at the three corners and at each reef. Your manual and Carpenter both call them <i>reef rings</i>, and so does this guide; <i>cringle</i> is the word you will meet on the owner forums for the same thing. A <i>grommet</i> is strictly the ring itself, but nobody distinguishes them any more.'],
+ ['Reef rings','The pair of cringles that get promoted when you reef: one partway up the luff, which the tack line hauls down to the tack fitting, and one on the leech, which the reef line hauls in toward the wishbone. Everything between them and the foot becomes the bundle in the cradle lines.'],
+ ['Boltrope','The rope sewn into the edge of a sail to take the load and stop it stretching. Cringles are traditionally worked into it.'],
+ ['Hangers','The pair of fixed-length lines holding the forward end of the wishbone at a set height on the mast. Not adjustable, and nothing leads aft from them.'],
+ ['Snotter','The traditional name for what a Nonsuch calls the choker \u2014 the line that hauls the forward end of a sprit or wishbone aft.'],
+ ['Fiddle block','A block with its sheaves stacked one above the other rather than side by side. The preferred kind for the topping lift tackle, because side-by-side sheaves let the parts wrap around each other.'],
+ ['Becket','A fixed attachment eye on the arse end of a block, used to dead-end a line and add a part to a tackle.'],
+ ['Purchase','The mechanical advantage of a tackle. Four-to-one means four parts of line share the load, so you pull a quarter of it \u2014 over four times the distance.'],
+ ['Flake','To fold a sail (or a rope) into neat layers. A pre-flaked halyard runs clean when you let it go.'],
+ ['Speed stripes','Dark stripes sewn across the sail so you can see its shape from the cockpit. Read them constantly.'],
+ ['Tell-tales','Ribbons on the leech that show whether the wind is flowing off the sail cleanly.'],
+ ['Battens','Stiffeners in pockets across the sail. The top one is a trim gauge: upwind in light air, sheet in until its aft end is parallel to the boom.'],
+ ['Scalloping','Small horizontal sags in the front edge between the sail slides. A sign you need a touch more halyard.'],
+ ['Weather helm','The boat\u2019s tendency to turn up into the wind, felt as pull on the tiller or wheel. Too much of it means you are overpowered or the leech is too tight.'],
+ ['Counter','The overhanging part of the stern. \u201cInboard of the counter\u201d means the wishbone end has been trimmed in past the back corner of the boat.'],
+ ['Close hauled','Sailing as close to the wind as the boat will go \u2014 about 45\u00b0 here.'],
+ ['Reach','Anything between close hauled and running: close, beam, then broad.'],
+ ['Run','Sailing with the wind behind you.'],
+ ['Gybe','Turning so the stern passes through the wind, which swings the boom across.'],
+ ['Forereach','Creeping slowly forward with the sail barely working. On a Nonsuch it is the nearest thing you have to stopping.'],
+ ['Hull speed','The speed at which a displacement boat stops accelerating for extra power. Past it, more wind mostly buys you heel.']
+];
+(function(){
+  var l=$('#glossList'); if(!l) return;
+  GLOSS.forEach(function(g){
+    var d=document.createElement('div');
+    d.innerHTML='<dt>'+g[0]+'</dt><dd>'+g[1]+'</dd>';
+    l.appendChild(d);
+  });
+})();
+})();
+</script>
+
+</body>
+</html>

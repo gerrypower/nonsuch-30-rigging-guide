@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonsuch 30 Ultra — mast and spar maintenance</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --film:#E4E9EC; --sheet:#F8FAFB; --ink:#0E1D26; --ink2:#42545F; --ink3:#6B7C86;
+  --rule:#C0CBD2; --rule2:#DCE3E7;
+  --blue:#12559C; --blue-dk:#0C3D74; --blue-soft:#DCE7F3;
+  --mag:#AE1C6C; --mag-soft:#F7DFEC;
+  --bronze:#7E6132; --bronze-soft:#EFE7D8;
+  --teal:#0F6B66; --rust:#A8442A; --amber:#A8770C; --amber-soft:#F7EDD2;
+  --green:#1B6B3A; --green-soft:#DDEEE2;
+  --shadow:0 1px 0 rgba(14,29,38,.05), 0 12px 30px -18px rgba(14,29,38,.35);
+  --disp:'Archivo', system-ui, sans-serif;
+  --body:'Source Serif 4', Georgia, serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--film);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(to right,rgba(18,85,156,.06) 0 1px,transparent 1px 40px),
+                   repeating-linear-gradient(to bottom,rgba(18,85,156,.06) 0 1px,transparent 1px 40px);}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;font-stretch:118%;line-height:1.04;letter-spacing:-.02em;margin:0}
+p{margin:0 0 1em}
+.eyebrow{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin:0 0 14px;display:block}
+.lede{font-size:1.16rem;color:var(--ink2);max-width:66ch}
+.section{padding:70px 0;border-top:1px solid var(--rule);position:relative;z-index:1;scroll-margin-top:58px}
+.section h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 16px;letter-spacing:-.03em}
+.panel{background:var(--sheet);border:1px solid var(--rule);box-shadow:var(--shadow);padding:22px;position:relative;border-radius:3px}
+.panel--marks::before,.panel--marks::after{content:"";position:absolute;width:11px;height:11px;border:1px solid var(--blue);opacity:.5}
+.panel--marks::before{top:7px;left:7px;border-right:0;border-bottom:0}
+.panel--marks::after{bottom:7px;right:7px;border-left:0;border-top:0}
+.panel-label{font-family:var(--mono);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin:0 0 12px;display:block}
+.caution,.tip,.stop{position:relative;padding:16px 20px 14px 24px;margin:22px 0;border-radius:2px}
+.caution{background:var(--mag-soft);border:1px solid rgba(174,28,108,.35)}
+.tip{background:var(--bronze-soft);border:1px solid rgba(126,97,50,.3)}
+.stop{background:#F6DDD6;border:1px solid rgba(168,68,42,.45)}
+.caution::before,.tip::before,.stop::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:4px}
+.caution::before{background:var(--mag)} .tip::before{background:var(--bronze)} .stop::before{background:var(--rust)}
+.caution h4,.tip h4,.stop h4{font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin:0 0 6px}
+.caution h4{color:var(--mag)} .tip h4{color:var(--bronze)} .stop h4{color:var(--rust)}
+.caution p:last-child,.tip p:last-child,.stop p:last-child{margin-bottom:0}
+.caution p,.tip p,.stop p{font-size:.98rem}
+
+.hero{padding:52px 0 8px}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.8rem);font-weight:900;font-stretch:125%;letter-spacing:-.035em;margin:0 0 20px;max-width:20ch}
+.hero h1 em{font-style:normal;color:var(--rust)}
+
+/* applicability */
+.appl{width:100%;border-collapse:collapse;margin-top:26px;max-width:900px}
+.appl th{font-family:var(--mono);font-size:.61rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);
+  text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink)}
+.appl td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule2);font-size:.95rem;vertical-align:top}
+.appl td.v{width:132px}
+.yn{display:inline-block;font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.08em;
+  padding:3px 8px;border-radius:2px;white-space:nowrap;color:#fff;background:var(--c)}
+
+/* accordion */
+.acc{margin:26px 0 0;padding:0;border-top:1px solid var(--rule2);max-width:900px}
+.item{border-bottom:1px solid var(--rule2)}
+.item summary{list-style:none;cursor:pointer;padding:14px 4px;display:flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.item summary::-webkit-details-marker{display:none}
+.item summary::marker{content:''}
+.item summary:hover{color:var(--ink)}
+.item summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:2px}
+.tri{width:7px;height:7px;border-right:1.6px solid var(--ink3);border-bottom:1.6px solid var(--ink3);
+  transform:rotate(-45deg);transition:transform .18s ease;flex:none}
+.item[open] .tri{transform:rotate(45deg);border-color:var(--c)}
+.item .no{font-family:var(--mono);font-size:.66rem;color:#fff;background:var(--c);width:22px;height:22px;
+  border-radius:3px;display:flex;align-items:center;justify-content:center;flex:none}
+.item[open] summary{color:var(--ink);font-weight:600}
+.item .freq{margin-left:auto;font-size:.57rem;color:var(--c);border:1px solid var(--c);background:#fff;
+  padding:2px 7px;border-radius:2px;letter-spacing:.08em;flex:none}
+.item .body{padding:0 4px 22px 34px;animation:acc .22s ease}
+@keyframes acc{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.item .body p{font-size:.97rem}
+.item h4{font-family:var(--mono);font-size:.61rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin:16px 0 9px}
+.do{list-style:none;margin:0;padding:0}
+.do li{position:relative;padding:0 0 11px 24px;font-size:.95rem;line-height:1.45}
+.do li::before{content:"";position:absolute;left:3px;top:7px;width:8px;height:8px;border:1.5px solid var(--c);border-radius:1px}
+.spec{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.spec li{font-family:var(--mono);font-size:.76rem;color:var(--ink2);padding:6px 0;border-bottom:1px solid var(--rule2)}
+.spec b{color:var(--ink);font-weight:600}
+.figbox{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:14px;margin:16px 0 0}
+.figbox svg{width:100%;height:auto;display:block;overflow:visible}
+.figcap{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:10px 0 0}
+.fl{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;fill:var(--ink3)}
+.fl--w{fill:var(--mag);font-weight:600}
+
+/* symptom table */
+.fixes{list-style:none;counter-reset:f;margin:20px 0 0;padding:0;max-width:78ch}
+.fixes li{counter-increment:f;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--rule2);font-size:.98rem}
+.fixes li::before{content:counter(f);position:absolute;left:0;top:13px;width:28px;height:28px;border-radius:50%;
+  background:var(--ink);color:#fff;font-family:var(--mono);font-size:.74rem;display:flex;align-items:center;justify-content:center}
+.fixes li b{font-family:var(--disp);font-weight:700;font-stretch:110%}
+.sym{width:100%;border-collapse:collapse;margin-top:24px;max-width:960px}
+.sym th{font-family:var(--mono);font-size:.61rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);
+  text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--ink)}
+.sym td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule2);font-size:.95rem;vertical-align:top}
+.sym td.s{font-family:var(--disp);font-weight:700;font-stretch:110%;width:26%}
+.sym tr.bad td{background:#F6DDD6}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.cal .panel{border-top:3px solid var(--c)}
+.cal h3{font-size:1.15rem;margin:0 0 4px}
+.cal .when{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:12px}
+.cal ol{margin:0;padding-left:18px}
+.cal li{font-size:.93rem;margin-bottom:7px;color:var(--ink2)}
+@media(max-width:640px){
+  .item summary{flex-wrap:wrap;row-gap:6px}
+  .item .freq{margin-left:34px;order:3;max-width:calc(100% - 40px);white-space:normal}
+  .appl td.v{width:auto}
+}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:34px;align-items:start;margin-top:26px}
+.foot{padding:50px 0 76px;border-top:1px solid var(--rule);background:rgba(255,255,255,.4);position:relative;z-index:1}
+.foot p{max-width:78ch;font-size:.93rem;color:var(--ink2)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <div class="wrap">
+    <a class="mark" href="index.html">NONSUCH 30 ULTRA</a>
+    <nav aria-label="Guides"><a href="index.html">Rig guide</a><a href="control-lines.html">Control lines</a><a href="mast-maintenance.html" aria-current="page">Mast maintenance</a></nav>
+    <span class="sheet">Sheet 3 · spars and inspection</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Sheet 3 &middot; Nonsuch 30 Ultra &middot; Mast and spar maintenance</span>
+    <h1>One rule matters more than all the others: <em>never drill the mast.</em></h1>
+    <p class="lede">A free-standing spar is engineered around fatigue rather than strength, and that changes what maintenance means. Nothing holds this mast up but the mast. Hinterhoeller&rsquo;s own schedule is below, filtered to a 1986 Nonsuch 30 &mdash; which spares you three sections that apply only to earlier boats.</p>
+    <div class="stop">
+      <h4>The factory&rsquo;s standing instruction</h4>
+      <p>No hardware is to be added and no holes drilled into the spar &mdash; <b>especially at deck level or for several feet above it.</b> A drilled hole can leave a jagged edge, and that edge is a stress riser from which a crack will propagate. If you want to add anything to the mast, or alter any structural component, the factory says contact them first; they accept no responsibility for damage arising from unauthorised alterations. On a boat this age that means talking to the association or a rigger who knows unstayed spars, before you fit that radar bracket.</p>
+    </div>
+    <div class="caution">
+      <h4>Caution &mdash; do not winter the spar standing</h4>
+      <p>Hinterhoeller explicitly recommends against storing the spar stepped over winter. Unstep it at the end of the season so it can be examined properly for loose fittings, rivets and defects &mdash; the kind of thing that is easy and cheap to repair when caught early, and neither of those once a crack has run. This is not over-caution: a Nonsuch has been dismasted by corrosion at deck level, and the owners&rsquo; verdict afterwards was that everyone should pull their rig annually. See check 2.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="applies">
+  <div class="wrap">
+    <span class="eyebrow">Filtered to your hull</span>
+    <h2>What applies to a 1986 boat</h2>
+    <p class="lede">The factory notes cover several vintages at once and much of the text describes fixes for earlier boats. Here is the sorting, so you are not chasing problems that were solved before your hull was laid up.</p>
+    <table class="appl">
+      <thead><tr><th>Item</th><th>Your 1986 30</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Mast step &mdash; lag bolts and retaining bolts</td>
+            <td class="v"><span class="yn" style="--c:var(--green)">APPLIES</span></td>
+            <td>All vintages. The single most frequent check on the list.</td></tr>
+        <tr><td>Deck collar tie-down pin</td>
+            <td class="v"><span class="yn" style="--c:var(--ink3)">DOESN&rsquo;T APPLY</span></td>
+            <td>The pin through collar and mast was fitted to 26s and 30s built <b>before spring 1984</b>; the factory wanted dealers to fit a new tie-down system before re-stepping those boats. Yours is past it &mdash; confirm once, then forget. The collar <em>area</em> still matters enormously; see check 2.</td></tr>
+        <tr><td>Mast collar wedges</td>
+            <td class="v"><span class="yn" style="--c:var(--green)">APPLIES</span></td>
+            <td>All vintages, and the item most often neglected because it looks like trim.</td></tr>
+        <tr><td>Spar joint &mdash; riveted</td>
+            <td class="v"><span class="yn" style="--c:var(--ink3)">DOESN&rsquo;T APPLY</span></td>
+            <td>First method, early 30s only. The factory calls it &ldquo;not totally satisfactory&rdquo; and says to update it.</td></tr>
+        <tr><td>Spar joint &mdash; internal straps and hex screws</td>
+            <td class="v"><span class="yn" style="--c:var(--ink3)">DOESN&rsquo;T APPLY</span></td>
+            <td>Second method, through the 1983 model. Prone to loosening despite Loctite.</td></tr>
+        <tr><td>Spar joint &mdash; through-bolted barrel nuts and studs</td>
+            <td class="v"><span class="yn" style="--c:var(--green)">APPLIES</span></td>
+            <td>Third and current method, and what a 1986 hull has. <b>Two</b> through-bolts on a 30, penetrating the spar diagonally. The least likely to loosen &mdash; still checked annually.</td></tr>
+        <tr><td>Sail track rivets and screws</td>
+            <td class="v"><span class="yn" style="--c:var(--green)">APPLIES</span></td>
+            <td>All vintages. Your joint area should already use No. 10 machine screws rather than the rivets that gave trouble on earlier boats.</td></tr>
+        <tr><td>Topping lift wire, swages and shackles</td>
+            <td class="v"><span class="yn" style="--c:var(--green)">APPLIES</span></td>
+            <td>All vintages, and the item the factory calls imperative.</td></tr>
+        <tr><td>Topping lift safety jumper</td>
+            <td class="v"><span class="yn" style="--c:var(--amber)">SHOULD BE FITTED</span></td>
+            <td>Installed from the <b>1984 model</b> onward, so yours should have one. If it is missing, the factory gives the retrofit &mdash; see check 6.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="checks">
+  <div class="wrap">
+    <span class="eyebrow">The schedule</span>
+    <h2>Six checks, and what each one is really looking for</h2>
+    <p class="lede">Annually at minimum. Semi-annually if the boat sails year round. Open one to get the procedure, the parts, and the failure it is meant to catch.</p>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+<section class="section" id="stuck">
+  <div class="wrap">
+    <span class="eyebrow">If it happens anyway</span>
+    <h2>When the sail will not come down</h2>
+    <p class="lede">Worth knowing before you need it, and worth saying clearly: no owner on the Nonsuch groups reports having been stuck. The usual complaint about these boats is the opposite &mdash; that the sail drops almost too fast into the cradle lines. But the consequences are poor enough to be worth five minutes of reading.</p>
+
+    <div class="stop">
+      <h4>The Nonsuch-specific problem nobody spells out</h4>
+      <p>Every standard fix for a jammed slide assumes you can reach the sail. On a sloop you shin up the spreaders and work the slides down by hand &mdash; that is the textbook answer. <b>A Nonsuch has no shrouds, no spreaders and nothing to climb.</b> Going aloft means a bosun&rsquo;s chair on a spare halyard, and plenty of these boats have exactly one halyard: the one attached to the sail that will not move. This is why the factory&rsquo;s own offshore upgrade list includes an extra halyard sheave and halyard. On an unstayed rig that is not a convenience item, it is your only route up the mast.</p>
+    </div>
+
+    <h3 style="font-size:1.3rem;margin:34px 0 4px">In order, from the cockpit</h3>
+    <p style="max-width:70ch;color:var(--ink2)">The first three cost nothing and are worth trying before anyone leaves a seat.</p>
+    <ol class="fixes">
+      <li><b>Get dead head to wind, under power, and run the sheet right off.</b> A sail comes down far more easily luffing and often will not come down at all with pressure in it. On this boat that means motoring up into the wind with the sheet eased until the sail is flogging &mdash; the same thing you already do to hoist.</li>
+      <li><b>Then let the halyard go, rather than easing it.</b> A recurring theme wherever this is discussed: sails stick when someone tries to lower them gently. Momentum carries a marginal slide past a burr that slow easing will simply stall against. Make sure the halyard is free to run and let it.</li>
+      <li><b>Use your reef lines as a downhaul.</b> The 1st tack line already pulls the luff <em>downward</em>, from a point partway up the sail, and it leads to a winch. You own a powered downhaul; it is on <b>port clutch 2</b>. If the jam is above that cringle it will not help, but if it is below, this is the strongest pull you have without leaving the cockpit.</li>
+      <li><b>Rig a proper downhaul,</b> if you are fitting one in advance: a line to the headboard led back down. One owner who improvised this found 5&nbsp;mm line tangled badly, so use something you can handle and stow it where it will not foul the cradle lines.</li>
+      <li><b>Only then, the mast.</b> Bosun&rsquo;s chair on a second halyard &mdash; see above about having one.</li>
+    </ol>
+
+    <div class="tip">
+      <h4>The upgrade that makes this a non-question</h4>
+      <p>A low-friction luff track is the most common sail-handling retrofit on these boats and it is aimed squarely at this problem. An owner who fitted Tides Marine Strong Track to a Nonsuch 26 and then to a 30 describes releasing the halyard, an instant &ldquo;whoosh&rdquo;, and 540 square feet lying in the cradle lines faster than the blink of an eye. It also makes the hoist markedly easier, which is the other half of the same complaint. Worth asking the seller whether yours has one.</p>
+    </div>
+    <div class="caution">
+      <h4>Caution &mdash; a track is a wear item too</h4>
+      <p>If yours already has one, find out how old it is. These tracks degrade in UV, and owners elsewhere report them splitting after roughly a decade in the sun &mdash; in one case failing at sea and leaving long shards of track looping out of the mast while the main was fought down. Manufacturers keep records and can supply an exact replacement length. It is a maintenance item on a clock, not a permanent fitting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="symptoms">
+  <div class="wrap">
+    <span class="eyebrow">Read the boat</span>
+    <h2>Symptoms and what they mean</h2>
+    <p class="lede">Most of this schedule is preventive, but three of these items announce themselves. Knowing the noise is worth as much as knowing the procedure.</p>
+    <table class="sym">
+      <thead><tr><th>What you notice</th><th>What it probably is</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr class="bad">
+          <td class="s">A loud thumping in the mast compartment</td>
+          <td>The four retaining bolts at the mast step have gone slack and the spar is moving in its step.</td>
+          <td>Named explicitly by the factory. Stop loading the rig, check the retaining bolts, Loctite and re-tighten them against the spar heel.</td></tr>
+        <tr>
+          <td class="s">A sail slide jams part way up or down</td>
+          <td>A loose sail track rivet standing proud.</td>
+          <td>Find and replace the rivet. Left alone it can stop you hoisting or lowering &mdash; which on this boat is the only way to reduce sail.</td></tr>
+        <tr class="bad">
+          <td class="s">Broken wire strands at the topping lift swage</td>
+          <td>Fatigue at the Nicopress sleeve, usually at the masthead where the wire flexes constantly.</td>
+          <td>Immediate attention. The wire is cut back and re-swaged by a rigger &mdash; the factory recommends two sleeves on the remake.</td></tr>
+        <tr>
+          <td class="s">Bent or distorted shackles at the wishbone</td>
+          <td>The loading angle does not always line up with the shackle, so it works in bending as well as tension.</td>
+          <td>Replace immediately. The factory notes these are designed for the load but fatigue causes eventual failure.</td></tr>
+        <tr class="bad">
+          <td class="s">Staining, pitting or white powder on the spar just below the deck collar</td>
+          <td>Salt trapped in the collar area attacking the aluminium. This is the failure that has actually dismasted a Nonsuch.</td>
+          <td>Do not defer it to next season. Rinse the area, get the spar out, and have someone who knows unstayed rigs look at the metal.</td></tr>
+        <tr>
+          <td class="s">The top of the mast has rotated relative to the bottom</td>
+          <td>Spar joint fastenings loose &mdash; the upper section can turn and misalign the sail track.</td>
+          <td>Check and re-set the two through-bolts. This is the failure the joint check exists to prevent.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="calendar">
+  <div class="wrap">
+    <span class="eyebrow">When</span>
+    <h2>The rhythm of it</h2>
+    <p class="lede">Almost everything here lands at commissioning, when the spar is out and reachable. Two items want looking at more often than that.</p>
+    <div class="cal">
+      <div class="panel" style="--c:var(--blue)">
+        <div class="when">Spring &middot; at commissioning</div>
+        <h3>With the spar out</h3>
+        <ol>
+          <li>Mast step lag bolts &mdash; socket wrench, every one</li>
+          <li>Retaining bolts backed out before stepping, then Loctited and set</li>
+          <li>Wedges: replace damaged, shim or replace loose, tap all home</li>
+          <li>Spar joint through-bolts checked for looseness</li>
+          <li>Sail track: rivets, screws, dents, burrs, alignment; run a slide up; Teflon lubricant</li>
+          <li>Topping lift: swages, wire, blocks, shackles, pins, safety pennant</li>
+          <li>Lubricate the step retaining bolts</li>
+        </ol>
+      </div>
+      <div class="panel" style="--c:var(--amber)">
+        <div class="when">Twice a season</div>
+        <h3>The two that move</h3>
+        <ol>
+          <li><b>Mast step retaining bolts.</b> The factory says check these twice a season, without qualification &mdash; they are what stops the spar working in its step.</li>
+          <li><b>Everything above, if you sail year round.</b> The whole list goes semi-annual for boats that never come out.</li>
+        </ol>
+      </div>
+      <div class="panel" style="--c:var(--rust)">
+        <div class="when">Autumn &middot; haul-out</div>
+        <h3>Unstep it</h3>
+        <ol>
+          <li>Take the spar out rather than wintering it standing</li>
+          <li>Examine for loose fittings, rivets and defects while it is horizontal and lit</li>
+          <li>Order parts over the winter, not in the spring queue</li>
+        </ol>
+      </div>
+      <div class="panel" style="--c:var(--mag)">
+        <div class="when">Before every passage</div>
+        <h3>If you are motoring in a seaway</h3>
+        <ol>
+          <li>Attach the main halyard to the end of the wishbone and secure it. Mast whip strains the topping lift wire badly when powering, and this means the boom cannot drop if hardware lets go.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="crossref">
+  <div class="wrap">
+    <span class="eyebrow">Against the other sheets</span>
+    <h2>What this document settles</h2>
+    <div class="two">
+      <div>
+        <h3 style="font-size:1.25rem;margin-bottom:10px">It confirms two things owners told us</h3>
+        <p><b>The no-drilling rule.</b> Owners had reported that later Nonsuch masts carry hardware on clamped stainless and aluminium bands rather than bolted-through fittings, and put it down to avoiding stress concentrations. That is now factory doctrine in writing, and stated more strongly than the forums put it: no holes, especially at deck level or several feet above.</p>
+        <p><b>The topping lift safety line.</b> The rigging survey thread that mentioned a missing &ldquo;wire preventer&rdquo; was describing this. The factory calls it a safety jumper, fitted from the 1984 model, between the lower end of the wire pennant and the wishbone casting &mdash; and if the tackle or shackles fail it stops the wishbone falling more than a few inches. There is a specified retrofit for boats without one.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.25rem;margin-bottom:10px">And it adds three things nobody mentioned</h3>
+        <p><b>Cinch the tackle around the tube.</b> The end of the topping lift adjustment tackle should not simply be made fast to the cleat on the boom &mdash; it should also be wrapped or cinched around the wishbone tube, in case the cleat itself lets go.</p>
+        <p><b>Wire the shackle pins.</b> All threaded shackle pins in the topping lift system must be wired to prevent accidental release. Not seizing wire as good practice: as an instruction.</p>
+        <p><b>Loctite is doing two jobs.</b> The factory uses it on every tapped fastening on the spar not only to lock threads but as an <em>electrolysis isolator</em> between stainless fastenings and the aluminium spar. So substituting a plain thread-locker, or leaving it off a fastening you have re-set, invites corrosion as well as loosening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Source.</b> Hinterhoeller Yachts, <i>Nonsuch Spars &mdash; Recommended Owner&rsquo;s Maintenance Schedule</i>, with Figures 1&ndash;3 drawn by RVK and dated 30 November 1984. Everything on this sheet is from that document; the only editorial work is filtering it to a 1986 Nonsuch 30 and re-drawing the figures. The figures here are schematic redraws made from the original callouts, not tracings &mdash; use them to know what to look at, and the originals for anything dimensional.</p>
+    <p><b>One inference, flagged.</b> Figure 2 carries dimensions of 14 inches and 2&frac12; inches. The drawing does not label what they span. Read in context they appear to be the spacing between the two through-bolts and the distance from the lower bolt to the collar edge, and the redraw shows them that way &mdash; but if you are ordering or fitting parts, measure the spar rather than trusting my reading.</p>
+    <p><b>What is not from the factory document.</b> Two sections are owner-sourced and marked as such in the text: the workarounds for a sail that will not come down, and the dismasting at the deck collar. Both come from the International Nonsuch Association discussion group and general sailing practice, not from Hinterhoeller. The reef-line-as-downhaul idea in that list is my own inference from your rigging plan — it follows from where your 1st tack line pulls, but nobody has written it down.</p>
+    <p><b>Not a substitute for a rigger.</b> This is a study aid for an owner learning a new boat. Anything involving cracks, wire failure, or the structural components of an unstayed spar is work for someone who does it for a living.</p>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+"use strict";
+var NS='http://www.w3.org/2000/svg';
+var $=function(s,r){return (r||document).querySelector(s);};
+
+/* ---------------- Figure redraws (schematic, from the original callouts) ---------------- */
+var FIG={
+ step:'<svg viewBox="0 0 440 300" role="img" aria-label="Mast step seen from above: octagonal casting, lag bolts on the flats, retaining bolts on the diagonals bearing on the spar heel">'+
+  '<g fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round">'+
+  '<path d="M118 44 L212 44 L262 94 L262 188 L212 238 L118 238 L68 188 L68 94 Z"/>'+
+  '<path d="M126 56 L204 56 L250 102 L250 180 L204 226 L126 226 L80 180 L80 102 Z" stroke="var(--rule)"/>'+
+  '<circle cx="165" cy="141" r="62" stroke-width="2"/>'+
+  '<circle cx="165" cy="141" r="55" stroke="var(--rule)"/>'+
+  /* lag bolts on the flats */
+  '<g stroke-width="1.4">'+
+  '<circle cx="165" cy="52" r="6" fill="var(--sheet)"/><circle cx="165" cy="230" r="6" fill="var(--sheet)"/>'+
+  '<circle cx="76" cy="141" r="6" fill="var(--sheet)"/><circle cx="254" cy="141" r="6" fill="var(--sheet)"/>'+
+  '</g>'+
+  /* retaining bolts on the diagonals, bearing inward */
+  '<g stroke="var(--mag)" stroke-width="2">'+
+  '<path d="M100 76 L124 100 M104 72 L128 96"/><path d="M230 76 L206 100 M226 72 L202 96"/>'+
+  '<path d="M100 206 L124 182 M104 210 L128 186"/><path d="M230 206 L206 182 M226 210 L202 186"/>'+
+  '</g></g>'+
+  '<g class="fl">'+
+  '<text x="288" y="60">Retaining bolts \u2014 four,</text>'+
+  '<text x="288" y="72">on the diagonals</text>'+
+  '<text x="288" y="84" class="fl--w">tighten against the heel</text>'+
+  '<text x="288" y="96" class="fl--w">lubricate annually</text>'+
+  '<text x="288" y="196">Lag bolts \u2014 on the flats</text>'+
+  '<text x="288" y="208">3/8" x 2", check annually</text>'+
+  '<text x="120" y="286">Spar heel inside the casting</text>'+
+  '</g></svg>',
+
+ joint:'<svg viewBox="0 0 415 300" role="img" aria-label="Spar joint: two through-bolts crossing the spar diagonally, with the collar below">'+
+  '<g fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round">'+
+  '<path d="M52 28 L52 250 M124 28 L124 250" stroke-width="2"/>'+
+  '<path d="M46 214 L130 214" stroke="var(--rule)"/>'+
+  '<path d="M46 250 L130 250" stroke-width="2"/>'+
+  '<path d="M46 214 L46 250 M130 214 L130 250" stroke-width="2"/>'+
+  '<g stroke="var(--mag)" stroke-width="2.4">'+
+  '<path d="M52 96 L124 96"/><path d="M52 194 L124 194"/>'+
+  '</g>'+
+  '<g stroke="var(--mag)" stroke-width="1.4">'+
+  '<circle cx="52" cy="96" r="4" fill="var(--sheet)"/><circle cx="124" cy="96" r="4" fill="var(--sheet)"/>'+
+  '<circle cx="52" cy="194" r="4" fill="var(--sheet)"/><circle cx="124" cy="194" r="4" fill="var(--sheet)"/>'+
+  '</g>'+
+  '<path d="M158 96 L158 194" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="4 4"/>'+
+  '<path d="M154 100 L158 96 L162 100 M154 190 L158 194 L162 190" stroke="var(--ink3)" stroke-width="1"/>'+
+  '<path d="M158 214 L158 250" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="4 4"/>'+
+  '<path d="M154 218 L158 214 L162 218 M154 246 L158 250 L162 246" stroke="var(--ink3)" stroke-width="1"/>'+
+  /* section view */
+  '<circle cx="292" cy="150" r="52" stroke-width="2"/>'+
+  '<path d="M292 88 L292 212" stroke="var(--rule)" stroke-width="1" stroke-dasharray="5 5"/>'+
+  '<g stroke="var(--mag)" stroke-width="2.2">'+
+  '<path d="M255 113 L329 187"/><path d="M329 113 L255 187"/>'+
+  '</g>'+
+  '<g stroke="var(--mag)" stroke-width="1.4">'+
+  '<circle cx="255" cy="113" r="4.5" fill="var(--sheet)"/><circle cx="329" cy="113" r="4.5" fill="var(--sheet)"/>'+
+  '<circle cx="255" cy="187" r="4.5" fill="var(--sheet)"/><circle cx="329" cy="187" r="4.5" fill="var(--sheet)"/>'+
+  '</g>'+
+  '<path d="M292 150 L322 120" stroke="var(--ink3)" stroke-width="1"/>'+
+  '</g>'+
+  '<g class="fl">'+
+  '<text x="168" y="148">14"</text>'+
+  '<text x="168" y="236">2\u00bd"</text>'+
+  '<text x="140" y="262">Collar</text>'+
+  '<text x="292" y="76" text-anchor="middle">Fore</text>'+
+  '<text x="292" y="226" text-anchor="middle">Aft</text>'+
+  '<text x="326" y="132">45\u00b0</text>'+
+  '<text x="8" y="286" class="fl--w">Two through-bolts \u2014 barrel nuts and studs \u2014 crossing the spar diagonally</text>'+
+  '</g></svg>',
+
+ tl:'<svg viewBox="0 0 380 300" role="img" aria-label="Topping lift: wire pennant from masthead to wishbone, with Nicopress eyes and a slack safety pennant alongside">'+
+  '<g fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round">'+
+  '<path d="M300 30 L300 250" stroke-width="3"/>'+
+  '<path d="M282 34 L318 34" stroke-width="2"/>'+
+  '<path d="M288 70 L312 70" stroke-width="4"/>'+
+  '<path d="M296 44 L104 214" stroke-width="2" stroke="var(--blue-dk)"/>'+
+  '<path d="M104 214 L54 244" stroke-width="3"/>'+
+  '<path d="M104 214 L188 258" stroke-width="3"/>'+
+  '<path d="M292 50 Q 200 108 118 200 Q 108 210 104 216" stroke="var(--mag)" stroke-width="1.6" stroke-dasharray="6 4"/>'+
+  '<g stroke-width="1.4">'+
+  '<circle cx="296" cy="44" r="5" fill="var(--sheet)"/>'+
+  '<circle cx="106" cy="212" r="5" fill="var(--sheet)"/>'+
+  '</g>'+
+  '<rect x="96" y="220" width="16" height="12" rx="2" fill="var(--sheet)" stroke-width="1.4"/>'+
+  '</g>'+
+  '<g class="fl">'+
+  '<text x="322" y="34">Masthead</text>'+
+  '<text x="188" y="60" class="fl--w">Nicopress eye \u2014 check for</text>'+
+  '<text x="188" y="72" class="fl--w">broken strands and slippage</text>'+
+  '<text x="150" y="128">Vinyl-coated wire pennant</text>'+
+  '<text x="130" y="168" fill="var(--mag)">Safety pennant, 3/8" line</text>'+
+  '<text x="130" y="180" fill="var(--mag)">\u2014 just enough slack</text>'+
+  '<text x="4" y="272" class="fl--w">Check shackle for misalignment</text>'+
+  '<text x="196" y="276">Wishbone</text>'+
+  '</g></svg>'
+};
+
+/* ---------------- the six checks ---------------- */
+var CHECKS=[
+{n:1,t:'Mast step',c:'var(--blue)',f:'Annual + twice a season',
+ lead:'The casting is bedded into fibreglass and held with stainless lag bolts, and four retaining bolts bear inward on the spar heel to stop the mast moving in the step. Two different fastenings, two different jobs, two different intervals.',
+ fig:'step', figcap:'Figure 1 \u2014 typical mast step, Nonsuch 26 and 30. Redrawn from the original callouts.',
+ do:['<b>Lag bolts, once a year, with a good socket wrench.</b> Any that are loose, tighten.',
+     '<b>Stripped or lost its grip?</b> Back it out, bed it in epoxy \u2014 five-minute epoxy is explicitly allowed \u2014 and re-torque.',
+     '<b>Several stripped?</b> Drill new holes <em>between</em> the old ones and add lag bolts. Note this is drilling the <em>deck structure</em>, not the spar.',
+     '<b>When stepping each season,</b> back the four retaining bolts out first so the spar can seat properly in the step.',
+     '<b>Once seated,</b> apply Loctite to the retaining bolts and tighten them against the spar heel to take out all movement.',
+     '<b>Check the retaining bolts twice a season.</b> The factory is unambiguous about this one.',
+     '<b>Lubricate the retaining bolts annually</b> \u2014 from the drawing, not the text.'],
+ spec:['Lag bolt size: <b>3/8" &times; 2"</b> \u2014 contact the factory or association if you cannot source them',
+       'Retaining bolts: <b>four</b>, on the diagonals of the casting',
+       'Thread locker: <b>Loctite</b> on the retaining bolts'],
+ warn:['caution','The noise that tells you','A loud thumping in the mast compartment means the retaining bolts have gone slack and the spar is working inside its step. That is the factory\u2019s own diagnostic, and it is not a noise to live with.']},
+
+{n:2,t:'Deck collar and wedges',c:'var(--teal)',f:'Every time the spar is stepped',
+ lead:'The mast passes through a collar at deck level and is packed with hardwood wedges \u2014 oak or ash. They look like trim. They are in fact how the rig\u2019s load transfers into the collar and the deck structure, and they only do that if every one is tight. This is also the zone the factory is most protective of, and the zone where a Nonsuch has actually lost its rig.',
+ do:['<b>Wedges should need tapping home with a hammer.</b> If they slide in by hand they are not doing their job.',
+     '<b>All of them uniform and snug,</b> so load transfers evenly into the collar and deck.',
+     '<b>Damaged wedges get replaced</b> when the spar is re-stepped each year.',
+     '<b>Loose wedges get replaced or shimmed</b> to the right tightness.',
+     '<b>While the spar is out, look hard at the aluminium just below the collar.</b> Wash the salt out of the area and inspect for corrosion, pitting or staining rather than only checking the woodwork.'],
+ spec:['Material: <b>hardwood \u2014 oak or ash</b>',
+       'Fit: snug enough to require <b>tapping with a hammer</b>',
+       'The pre-1984 collar tie-down pin does <b>not</b> apply to your hull'],
+ warn:['stop','Why this area, above all others','A Nonsuch has been dismasted here. An owner lost the rig and the diagnosis on the association group was salt accumulating below the deck collar over years, electrolysis weakening the aluminium, and a clean break at that point. The response from another owner was blunt: this is the Nonsuch rig\u2019s major fault, and everyone should pull their rig annually and inspect it completely. That is the same instruction the factory gives about not wintering the spar standing \u2014 and it is the reason it is not excessive caution. Rinse the salt out of the collar area, and look at the metal, not just the wedges.']},
+
+{n:3,t:'Spar section joint',c:'var(--rust)',f:'Annual',
+ lead:'The mast is in two sections. If the joint fastenings slacken, the top half can rotate relative to the bottom and take the sail track out of line with itself. Your boat has the third and current fastening method, which is the one the factory trusts \u2014 and still wants checked.',
+ fig:'joint', figcap:'Figure 2 \u2014 spar joint, Nonsuch 26 and 30. Two through-bolts on the diagonals; dimensions as discussed in the footer.',
+ do:['<b>Check both through-bolts annually</b> at commissioning, or semi-annually if you sail year round.',
+     '<b>Any that are loose:</b> back out, reset in Loctite, tighten with a socket wrench.',
+     '<b>Look at the sail track alignment across the joint</b> while you are there \u2014 misalignment is the symptom this check exists to catch.'],
+ spec:['Method on your hull: <b>through-bolted, aluminium barrel nuts and studs</b>',
+       'Count on a Nonsuch 30: <b>two</b> (a 36 has three)',
+       'Orientation: penetrating the spar <b>diagonally, at 45\u00b0</b> to fore-and-aft',
+       'Retrofit hole size, for reference: <b>5/8" diameter</b>'],
+ warn:['tip','Why yours is the good one','The first method riveted the sections together and the factory calls it not totally satisfactory. The second used internal aluminium straps with tapped hex screws, and those could loosen despite Loctite because the spar flexes constantly \u2014 the factory notes a couple out of a dozen or more will typically slacken. Your through-bolted joint is the fix for both, described as the most unlikely to loosen.']},
+
+{n:4,t:'Sail track and fastenings',c:'var(--bronze)',f:'Annual',
+ lead:'Prosaic, and the one most likely to strand you. Reducing sail on this boat \u2014 whether you are reefing or dropping it altogether \u2014 requires the luff to travel <em>down the track</em>. A jammed slide therefore blocks both. That makes track condition a safety item rather than a housekeeping one.',
+ do:['<b>Check the monel rivets annually</b> and replace any that are loose.',
+     '<b>At the joint area, check the No. 10 machine screws</b> tapped into the spar wall; add Loctite to any loose ones before re-tightening.',
+     '<b>Examine the track itself</b> for dents, misalignment and burrs. File or clear any obstruction.',
+     '<b>Run a sail slide up the full length</b> to prove it runs free.',
+     '<b>Lubricate lightly with a Teflon lubricant.</b>'],
+ spec:['Rivets: <b>3/16" diameter monel</b>',
+       'Joint-area fastenings: <b>No. 10 machine screws</b>, tapped into the spar wall',
+       'Earlier-boat retrofit, for context: No. 10 &times; \u00bd" screws added between rivets, from 6" below the joint extending 3 feet up'],
+ warn:['caution','What a loose rivet actually costs','A rivet that works proud can jam a slide and stop you hoisting, reefing <em>or</em> lowering. Owners on the Nonsuch groups do not report getting stuck \u2014 the usual complaint is the opposite, that the sail comes down almost too fast \u2014 so this is a rare failure. It is on the list because the consequences are poor and the inspection is five minutes.']},
+
+{n:5,t:'The no-drilling rule',c:'var(--mag)',f:'Standing',
+ lead:'Not a check so much as the principle the whole schedule serves. A free-standing mast is designed against fatigue, not just against load, and fatigue starts at edges.',
+ do:['<b>Add no hardware and drill no holes in the spar</b> \u2014 especially at deck level or for several feet above it.',
+     '<b>Understand why:</b> a hole can leave a jagged edge, that edge is a stress riser, and a crack propagates from it.',
+     '<b>Contact the factory \u2014 in practice, the association or an unstayed-rig rigger \u2014</b> before adding hardware or altering any structural component.',
+     '<b>Use Loctite on tapped fastenings,</b> both to lock the thread and to isolate stainless from aluminium electrically.'],
+ spec:['Highest-risk zone: <b>deck level and several feet above</b>',
+       'Loctite serves as an <b>electrolysis isolator</b>, not only a thread locker'],
+ warn:['stop','This is the one that ends boats','Everything else on this list is a fastening you can re-set. A fatigue crack propagating from a drilled hole in an unstayed spar is a new mast. If you want radar, lights, steps or a bracket up there, that conversation starts with someone who knows these rigs \u2014 not with a drill.']},
+
+{n:6,t:'Wishbone topping lift system',c:'var(--amber)',f:'Annual, imperative',
+ lead:'The factory singles this one out. The topping lift carries real load \u2014 especially when powering with the sail furled \u2014 and it is the system holding a heavy spar above the cockpit. The word used is imperative.',
+ fig:'tl', figcap:'Figure 3 \u2014 topping lift. Wire pennant from masthead to wishbone, Nicopress eye at each end, safety pennant slack alongside.',
+ do:['<b>Check the Nicopress connections at each end</b> of the vinyl-coated wire pennant.',
+     '<b>Any sign of slippage or wire fatigue at a sleeve needs immediate attention</b> \u2014 the wire gets cut and re-swaged by a knowledgeable rigger, using <em>two</em> swage sleeves.',
+     '<b>Look specifically for broken strands at the masthead sleeve,</b> where constant flexing fatigues the wire.',
+     '<b>If you have an adjustment tackle,</b> check over blocks, shackles, rigging pins and cotter pins; replace anything damaged or distorted.',
+     '<b>Wire all threaded shackle pins</b> to prevent accidental release.',
+     '<b>Do not rely on the cleat.</b> The tackle end should also be wrapped or cinched around the wishbone tube in case the cleat fails.',
+     '<b>Confirm the safety jumper is there</b> \u2014 between the lower end of the wire pennant and the wishbone casting. Fitted from the 1984 model, so yours should have one.',
+     '<b>If it is missing:</b> secure 3/8" braid from the Nicopress eye at the end of the wire pennant to the wishbone end casting, with just enough slack to allow adjustment.',
+     '<b>Replace any bent or distorted attachment shackle immediately.</b>'],
+ spec:['Wire: <b>vinyl-coated pennant</b> from the masthead',
+       'Swaging: <b>Nicopress sleeves \u2014 two</b> on any remake',
+       'Safety pennant retrofit: <b>3/8" diameter braid</b>, eye to wishbone end casting',
+       'All threaded shackle pins: <b>wired</b>'],
+ warn:['stop','Powering in a seaway','Attach the main halyard to the end of the wishbone and secure it. The whipping of the mast under power puts great strain on the topping lift wire, and if any hardware fails, the halyard is what stops the boom coming down. This is a two-minute job before you leave, and it is the difference between a broken fitting and a broken person.']}
+];
+
+/* ---------------- render ---------------- */
+var host=$('#acc'), items=[];
+CHECKS.forEach(function(C,i){
+  var d=document.createElement('details');
+  d.className='item'; d.style.setProperty('--c',C.c);
+  var sum=document.createElement('summary');
+  sum.innerHTML='<span class="tri"></span><span class="no">'+C.n+'</span>'+C.t+
+                '<span class="freq">'+C.f+'</span>';
+  d.appendChild(sum);
+  var body=document.createElement('div'); body.className='body';
+  var h='<p>'+C.lead+'</p>';
+  if(C.fig) h+='<div class="figbox">'+FIG[C.fig]+'<p class="figcap">'+C.figcap+'</p></div>';
+  h+='<h4>What to do</h4><ul class="do">';
+  C.do.forEach(function(x){h+='<li>'+x+'</li>';});
+  h+='</ul>';
+  if(C.spec&&C.spec.length){
+    h+='<h4>Parts and figures</h4><ul class="spec">';
+    C.spec.forEach(function(x){h+='<li>'+x+'</li>';});
+    h+='</ul>';
+  }
+  if(C.warn) h+='<div class="'+C.warn[0]+'"><h4>'+C.warn[1]+'</h4><p>'+C.warn[2]+'</p></div>';
+  body.innerHTML=h; d.appendChild(body);
+  d.addEventListener('toggle',function(){
+    if(d.open) items.forEach(function(o){ if(o!==d && o.open) o.open=false; });
+  });
+  items.push(d); host.appendChild(d);
+});
+})();
+</script>
+
+</body>
+</html>
